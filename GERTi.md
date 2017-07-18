@@ -1,0 +1,1 @@
+GERTi stands for Global Empire Routing Technology internal, and handles passing messages between OpenComputers computers, and for integration into other networks. Additional documentation will be added below to explain various methods, and a tutorial on how to use GERTi.
