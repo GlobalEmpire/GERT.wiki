@@ -1,53 +1,81 @@
-### Name System request (GENS)
-`GENS %version%\r\n
-%destination% %origin%\r\n\r\n`
+# GERTe External Relay Protocol.
+### TCP Decentralized Relay Network
 
-### GENS Responses:
-* **Successful**
-`GENS %version%\r\n
-FOUND: %ip%\r\n\r\n`
+## Forewords
+GERTe operates over TCP for maximum compatibility and stability.
+A GEDS (Global Empire Data Server) server is a relay in the GERTe network.
+A GEDS server is also known as a Peer.
+A gateway is a GERTi to GERTe translation server, usually behind a strict NAT/Firewall.
 
-* **Not Found**
-`GENS %version%\r\n\
-ERR: NOT FOUND\r\n\r\n`
+GERTe is byte-based to minimize packet size (useful for high-latency connections) rather than string-based packets.
 
-* **Timed Out Error**
-`GENS %version%\r\n
-ERR: TIMEDOUT\r\n\r\n`
+## Structures
+Various structures can be sent across the network. These include GERT addresses (both GERTi, GERTe, and GERTc,) IP addresses, ports (in pairs,) keys of 20 bytes length, data of length up to 255 bytes, and single byte integers.
 
-* **Unsupported Version**
-`GENS %version%\r\n
-ERR: NOT COMPATIBLE\r\n\r\n`
+## Peer to Peer
+Communications between relays for purposes of routing data and maintaining a strong infrastructure.
 
-* **Format Error**
-`GENS %version%\r\n
-ERR: MALFORMED REQUEST\r\n\r\n`
+### Commands
+0. (UN)REGISTERED
+(Broadcasted) Notifies relays that the gateway address has been claimed at this relay
+2. ROUTE
+Routes data between two relays using no overhead (ROUTE and DATA are the same command integer and same structure)
+3. (UN)RESOLVE
+(Broadcasted) Notifies relays that a new address-key pair should be used. Relays shouldn't send this
+5. (UN)LINK
+(Broadcasted) Notifies relays that a new peer is to be trusted. Relays shouldn't send this
+7. CLOSEPEER
+Closes a connection between two relays gracefully
+8. QUERY
+(Broadcasted) Requests all gateways to respond with either REGISTERED or UNREGISTERED for a given address
 
-* **Header Error**
-`HTTP/1.1 400 Bad Request\r\n
-GENS %version%\r\n
-ERR: NOT GENS\r\n\r\n`
+Commands are formed by integers transmitted at the start of every message. Reverse commands are the proceeding command.
 
-### GERTe Default Server Operation:
+### States
+Peers do not contain state between each other as their communication is limited by gateway interaction.
 
-**Database:**
-The database from the repository should be kept up-to-date in a fully formatted form.
-The list of GERT numbers and the associated IP address is located in _database.txt_ and is a list of key-value pairs.
-Invalid text is ignored. Missing file causes server to exit on load. Example file:
-`000-0000 = 0.0.0.0
-000-0001 = 127.0.0.1
-This text is ignored. It's neither GERT Number nor IP address`
+### Errors
+Peers do not contain peer specific errors as each peer is expected to be well-defined.
 
-**Log:**
-The text "_Initialization_" signifies starting of the program, left most number in brackets is the timestamp (straight from the OS, for Windows it's Unix time, otherwise it's date/difftime) whilst after initialization messages are tagged with a boxed letter signifying importance.
-`[I] = Info
-[W] = Warning
-[E] = Error
-[C] = Crashed`
+## Gateways
+Communications between GERTi to GERTe servers and their associated relays.
 
-**Execution:**
-On startup the server will request a LOCAL port to operate on (using all IP addresses assigned to the computer) and will start the listening server on this port. Log messages besides crash information is output onto the console. Pressing the control-c combination will terminate the server safely. The server's connection buffer is 10 clients, it operates on one client at a time, and permits no more than 10 seconds per client connection total. The server performs two operations requiring client input per connection, each has a time limit of 5 seconds and taking less than 5 seconds does not add time to the next operation.
+### Commands
+0. STATE
+Used by relays to indicate result of a command to a gateway
+1. REGISTER
+Claims an address for this gateway using a key
+2. DATA
+Transmits data to a from a GERTi address to a GERTc address
+3. STATUS
+Requests a state command with the current state of the gateway
+4. CLOSE
+Gracefully closes a connection to a relay
 
-### Important Note:
-Depending on server load and hardware specifications, it is highly recommended to increase the buffer from 10. This low number could potentially be filled easily, blocking further connections until processed. This is a viable attack vector if not increased.
-Only in rare circumstances is 10 reasonable. The default is 10 for no good reason.
+Commands are formed by integers transmitted at the start of every message.
+
+### States
+0. FAILURE
+Initial gateway state. Should be changes upon negotiation. Also a response to failed commands with an error
+1. CONNECTED
+Gateway is connected to relay, no other action has been taken
+2. ASSIGNED
+Gateway has successfully claimed an address. Used as a response to the REGISTER command
+3. CLOSED
+Gateway has closed the connection. Used as a response to the CLOSE command
+4. SENT
+Data has been successfully sent. Used as a response to the DATA command
+
+### Errors
+0. VERSION
+Incompatible version during negotiation. Triple zeros (STATE, FAILURE, VERSION) is used in response
+1. BAD_KEY
+Key did not match that used for the requested address. Requested address may not exist
+2. ALREADY_REGISTERED
+Gateway has already claimed an address
+3. NOT_REGISTERED
+Gateway cannot send data before claiming an address
+4. NO_ROUTE
+Data failed to send because remote gateway couldn't be found
+5. ADDRESS_TAKEN
+Address request has already been claimed
