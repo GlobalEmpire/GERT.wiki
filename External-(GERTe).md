@@ -12,6 +12,24 @@ GERTe is byte-based to minimize packet size (useful for high-latency connections
 ## Structures
 Various structures can be sent across the network. These include GERT addresses (both GERTi, GERTe, and GERTc,) IP addresses, ports (in pairs,) keys of 20 bytes length, data of length up to 255 bytes, and single byte integers.
 
+### GERTe Address
+3 or 6 byte address depending on the intentional usage. GERTe/i is 3 bytes however GERTc is 6 bytes and used for transmissions. GEDS never parses GERTi, however it will parse and enforce GERTe.
+
+### IP Address
+IP addresses are composed of four bytes and parsed straight into an unsigned long. IP Addresses are POSIX compatible.
+
+### Ports
+Ports come in pairs always. Each port is two bytes and as such a port pair is four bytes. Port pairs only proceed an IP address
+
+### GERT Key
+GERT Keys are 20 bytes long and proceed GERTe addresses always. GERT Keys aren't processed beyond storage and comparison.
+
+### Data String
+Data strings are of variable length. Data length is determined by a preceding integer byte. As bytes are restricted to 255, so is the data string. Data strings are never parsed.
+
+### Integers
+Integers are passed only as single byte and as such are constrained to 255 at most. This includes length integers and command integers.
+
 ## Peer to Peer
 Communications between relays for purposes of routing data and maintaining a strong infrastructure.
 
