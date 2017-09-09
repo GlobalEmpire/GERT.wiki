@@ -1,1 +1,1 @@
-Licensed under Artistic License 2. For more information see License.md in the code section.
+Licensed under Artistic License 2. For more information see License.md in the code section or under the Licensing link in the sidebar.
