@@ -1,4 +1,5 @@
 <!--- Someone make this page! -->
+# GERT Documentation
 Welcome to the Global Empire Routing Technology (GERT) wiki! While we try to ensure that information is as complete as possible, documentation is an ongoing project and may be out of date or incomplete. Please feel free to contact MajGenRelativity on IRC or Discord to request additions.
 
-For information on [GERTi](https://github.com/GlobalEmpire/GERT/wiki/GERTi), please see the [GERTi](https://github.com/GlobalEmpire/GERT/wiki/GERTi) page. For information on [GERTe](https://github.com/GlobalEmpire/GERT/wiki/External-(GERTe)), please see the [GERTe page](https://github.com/GlobalEmpire/GERT/wiki/External-(GERTe)). For quick question, feel free to check out our FAQ page, as it will likely be answered there.
+For information on GERTi internal protocol, please see the [GERTi](https://github.com/GlobalEmpire/GERT/wiki/GERTi) page. For information on GERTe external protocol, please see the [GERTe](https://github.com/GlobalEmpire/GERT/wiki/External-(GERTe)) page. For quick questions, feel free to check out our FAQ page, as it will likely be answered there.
