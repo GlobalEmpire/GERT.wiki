@@ -31,7 +31,9 @@ Data strings are of variable length. Data length is determined by a preceding in
 Integers are passed only as single byte and as such are constrained to 255 at most. This includes length integers and command integers.
 
 ## Peer to Peer
-Communications between relays for purposes of routing data and maintaining a strong infrastructure.
+Communications between relays for purposes of routing data and maintaining a strong infrastructure. A file of authenticated peers is kept for purpose of protecting the network from fake peers who could damage the infrastructure.
+
+Peers are specifically picked by the maintainer of GERTe with approval from the maintainers of GERTi.
 
 ### Commands
 0. (UN)REGISTERED
