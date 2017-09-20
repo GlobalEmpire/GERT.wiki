@@ -36,17 +36,17 @@ Communications between relays for purposes of routing data and maintaining a str
 Peers are specifically picked by the maintainer of GERTe with approval from the maintainers of GERTi.
 
 ### Commands
-0. (UN)REGISTERED
+(0) (UN)REGISTERED
 (Broadcasted) Notifies relays that the gateway address has been claimed at this relay
-2. ROUTE
+(2) ROUTE
 Routes data between two relays using no overhead (ROUTE and DATA are the same command integer and same structure)
-3. (UN)RESOLVE
+(3) (UN)RESOLVE
 (Broadcasted) Notifies relays that a new address-key pair should be used. Relays shouldn't send this
-5. (UN)LINK
+(5) (UN)LINK
 (Broadcasted) Notifies relays that a new peer is to be trusted. Relays shouldn't send this
-7. CLOSEPEER
+(7) CLOSEPEER
 Closes a connection between two relays gracefully
-8. QUERY
+(8) QUERY
 (Broadcasted) Requests all gateways to respond with either REGISTERED or UNREGISTERED for a given address
 
 Commands are formed by integers transmitted at the start of every message. Reverse commands are the proceeding command.
