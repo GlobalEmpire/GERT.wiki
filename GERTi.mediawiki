@@ -2,10 +2,10 @@ GERTi (Globally Engineered Routing Technology internal) handles passing messages
 
 Terms:
 GERTe: Globally Engineered Routing Technology external: Handles connections between Minecraft servers and the real world.
+
 GERTiAPI: The GERTiClient.lua file found in this repository.
-GERTi MNC: The Master Network Controller. Only one can exist per network, and it controls all the clients, converts 
-    address, and can participate in connection pathfinding. Also links the GERTi network to the GERTe network if GERTe 
-    functionality is enabled.
+
+GERTi MNC: The Master Network Controller. Only one can exist per network, and it controls all the clients, converts address, and can participate in connection pathfinding. Also links the GERTi network to the GERTe network if GERTe functionality is enabled.
 
 GERTi Node: Each computer running GERTiClient.lua
 
