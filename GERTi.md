@@ -6,6 +6,7 @@ GERTiAPI: The GERTiClient.lua file found in this repository.
 GERTi MNC: The Master Network Controller. Only one can exist per network, and it controls all the clients, converts 
     address, and can participate in connection pathfinding. Also links the GERTi network to the GERTe network if GERTe 
     functionality is enabled.
+
 GERTi Node: Each computer running GERTiClient.lua
 
 The GERTi API:
