@@ -62,13 +62,11 @@ Communications between GERTi to GERTe servers and their associated relays.
 
 ### Commands
 0. STATE
-Used by relays to indicate result of a command to a gateway
+Used by relays to indicate result of a command to a gateway and by gateways to request the state.
 1. REGISTER
 Claims an address for this gateway using a key
 2. DATA
 Transmits data to a from a GERTi address to a GERTc address
-3. STATUS
-Requests a state command with the current state of the gateway
 4. CLOSE
 Gracefully closes a connection to a relay
 
