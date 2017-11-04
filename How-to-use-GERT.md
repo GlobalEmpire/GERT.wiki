@@ -34,4 +34,7 @@ If you just want to link computers between your server, you are now done! If you
 
 Now your network is fully set up, and you may enjoy using all the programs that support GERT!
 
-Direct links to required files coming soon.
+GERTiClient.lua: https://github.com/GlobalEmpire/GERT/blob/master/GERTi/GERTiClient.lua
+GERTiMNC.lua: https://github.com/GlobalEmpire/GERT/blob/master/GERTi/GERTiMNC.lua
+GERTeAPI.lua: https://github.com/GlobalEmpire/GERT/blob/master/GERTe/GERTeAPI.lua
+(peers.geds coming soon)
