@@ -18,6 +18,7 @@ GERTi.**getAddress**(): string
 This returns the GERTi address of the client. It will be in the format of xxxx.yyyy, with leading 0's deleted. Examples include: 0.1 and 105.4091. Addresses start at 0.1 and increment up to 4095.4095, which allows for over 16 million clients connected to a single GERTi network.
 
 GERTi.**getConnections**():table
+
 This returns a table of all currently open connections on the computer, whether it is the origination or destination. Connections are subtabled based on destination and origin address, with each entry being a comma delineated list of connection ID's open between the two computers. An example would be:
 
     local myTable = GERTi.getConnections()
