@@ -47,8 +47,8 @@ This returns a table of neighboring GERTi Clients that can be directly contacted
 &nbsp;
 
 GERTi.**openSocket**(): socket object
-This is the main function used with GERTi to open a socket to another computer to read and write data. Further details on how to manage a socket afterwards is covered in the separate guide on how to use GERT in your program. OpenSocket takes 3 arguments. 
-1. The GERT address of the destination. This may either be a GERTc address (e.g. 1865.1731:0.1) or a GERTi address (e.g. 1.105). Note: Using a GERTi address limits the destination to being on the same network as the origination.
-2. DoEvent. This is either true, false, or not included if a connectionID will also not be specified. If set to true, GERTi will push an event with ID "GERTData" to allow for event driven programming.
-3. ConnectionID. May optionally be specified to ensure that 2 clients will be able to find a connection to each other.
+This is the main function used with GERTi to open a socket to another computer to read and write data. Further details on how to manage a socket afterwards is covered in the next section of this page (Coming Soon ™️ ). OpenSocket takes 3 arguments. 
+1. The GERT address of the destination. This may either be a GERTc address (e.g. 1865.1731:0.1) if you want to talk across GERTe, or a GERTi address (e.g. 1.105) for talking on the same GERTi network.
+2. DoEvent. If the ConnectionID will be specified, a value must always be passed in, but DoEvent will always be set to true in GERT v1.1. The parameter is kept for backwards compatibility with legacy programs.
+3. ConnectionID. Optional. If a specific ID is required, like when a computer needs to open a socket to another computer that has opened a socket first, it may be an integer. If a specific ID is not required, a value need not be passed in.
 
