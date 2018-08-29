@@ -11,11 +11,19 @@ Terms:
 
 **Connection ID** Connection ID's are functionally equivalent to OC modem ports, or TCP ports. They are named Connection ID's and not ports to avoid confusion with standard OC modem ports.
 
+&nbsp;
+
+
 The GERTi API:
 For programs and users to interact with GERTi (and GERTe), they will need to use the GERTiClient API in their programs. To do so, merely include GERTiClient.lua in your /lib folder, require the API, and it will automatically load and try to join a network. Documentation of each public function in the API follows:
 
+&nbsp;
+
 GERTi.**getAddress**(): string
+
 This returns the GERTi address of the client. It will be in the format of xxxx.yyyy, with leading 0's deleted. Examples include: 0.1 and 105.4091. Addresses start at 0.1 and increment up to 4095.4095, which allows for over 16 million clients connected to a single GERTi network.
+
+&nbsp;
 
 GERTi.**getConnections**():table
 
@@ -26,8 +34,12 @@ This returns a table of all currently open connections on the computer, whether 
 
 This will get a list of all open connections originating from the     computer with an address of 0.2, and with a destination of the computer with an address of 0.1.
 
+&nbsp;
+
 GERTi.**getNeighbors**(): table
 This returns a table, which is an ordered and numbered list of neighboring computers. Every entry has a numeric index starting at 1, and has a subtable with the keys of "address", "port", and "tier", which store the neighbors modem (not GERT) address, its port, and its tier. The port will always be 4378, unless the neighbor is connected over a link card, in which case it will be 0.
+
+&nbsp;
 
 GERTi.**openSocket**(): socket object
 This is the main function used with GERTi to open a socket to another computer to read and write data. Further details on how to manage a socket afterwards is covered in the separate guide on how to use GERT in your program. OpenSocket takes 3 arguments. 
