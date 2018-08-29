@@ -1,7 +1,7 @@
 GERTi (Globally Engineered Routing Technology internal) handles passing messages between computers in a network, and for integration into other networks. GERTi networks connect to other GERTi networks and other GERTe services through a GERTe Gateway which bridges a GERTi network to the GERTe network. Additional documentation will be added below to explain various methods, and a tutorial on how to use GERTi.
 
 # Terms:
-**GERTe**: Globally Engineered Routing Technology external: Handles connections between Minecraft servers and the real world.
+**GERTc address**: Globally Engineered Routing Technology complete: This is the designation for a GERTi network connected to the GERTe internetwork through the GERTiMNC. A GERTc address is a universally unique address specifying a particular GERTi computer on a GERTe endpoint. 0000.1999:0123.0456 would mean GERTi client 0123.0456 on the GERTe endpoint 0000.1999
 
 **GERTiAPI**: The GERTiClient.lua file found in this repository.
 
