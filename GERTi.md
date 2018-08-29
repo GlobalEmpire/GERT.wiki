@@ -37,7 +37,12 @@ This will get a list of all open connections originating from the     computer w
 &nbsp;
 
 GERTi.**getNeighbors**(): table
-This returns a table, which is an ordered and numbered list of neighboring computers. Every entry has a numeric index starting at 1, and has a subtable with the keys of "address", "port", and "tier", which store the neighbors modem (not GERT) address, its port, and its tier. The port will always be 4378, unless the neighbor is connected over a link card, in which case it will be 0.
+
+This returns a table of neighboring GERTi Clients that can be directly contacted. The table is indexed by the GERTi address of each computer, with the subfields being "add" for the modem address, "port" for the port used to connect to that computer (useful for telling whether it is a modem or tunnel connection), and "tier" being the tier of the computer, ranging from 1 to 3 inclusive for other clients. A lower number indicates that it is logically closer to the MNC.
+
+    local myTable = GERTi.getNeighbors()
+    local node1 = myTable[0.1]
+    print("Node modem address is "..node1["add"]..", the port is "..node1["port"]..", and the tier is "..node1["tier"])
 
 &nbsp;
 
