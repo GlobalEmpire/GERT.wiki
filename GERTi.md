@@ -1,6 +1,6 @@
 GERTi (Globally Engineered Routing Technology internal) handles passing messages between computers in a network, and for integration into other networks. GERTi networks connect to other GERTi networks and other GERTe services through a GERTe Gateway which bridges a GERTi network to the GERTe network. Additional documentation will be added below to explain various methods, and a tutorial on how to use GERTi.
 
-Terms:
+# Terms:
 **GERTe**: Globally Engineered Routing Technology external: Handles connections between Minecraft servers and the real world.
 
 **GERTiAPI**: The GERTiClient.lua file found in this repository.
@@ -14,7 +14,7 @@ Terms:
 &nbsp;
 
 
-The GERTi API:
+# The GERTi API:
 For programs and users to interact with GERTi (and GERTe), they will need to use the GERTiClient API in their programs. To do so, merely include GERTiClient.lua in your /lib folder, require the API, and it will automatically load and try to join a network. Documentation of each public function in the API follows:
 
 &nbsp;
