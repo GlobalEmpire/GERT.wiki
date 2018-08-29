@@ -17,8 +17,11 @@ This returns the GERTi address of the client. It will be in the format of xxxx.y
 
 GERTi.**getConnections**():table
 This returns a table of all currently open connections on the computer, whether it is the origination or destination. Connections are subtabled based on destination and origin address, with each entry being a comma delineated list of connection ID's, which are equivalent to TCP ports, open between the two computers. An example would be
+
     local myTable = GERTi.getConnections()
-    local connectionList1 = myTable[0.1][0.2] --- This will get a list of all open connections originating from the computer with an address of 0.2, and with a destination of the computer with an address of 0.1.
+    local connectionList1 = myTable[0.1][0.2]
+
+This will get a list of all open connections originating from the     computer with an address of 0.2, and with a destination of the computer with an address of 0.1.
 
 GERTi.**getNeighbors**(): table
 This returns a table, which is an ordered and numbered list of neighboring computers. Every entry has a numeric index starting at 1, and has a subtable with the keys of "address", "port", and "tier", which store the neighbors modem (not GERT) address, its port, and its tier. The port will always be 4378, unless the neighbor is connected over a link card, in which case it will be 0.
