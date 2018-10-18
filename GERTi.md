@@ -46,6 +46,11 @@ This returns a table of neighboring GERTi Clients that can be directly contacted
 
 &nbsp;
 
+GERTi.**send**(): does not return
+This function allows you to send messages directly to a neighboring computer. This offers lower latency than opening a socket, but does not offer buffering and only works with computers that can directly speak to each other. (Section WIP)
+
+&nbsp;
+
 GERTi.**openSocket**(): socket object
 This is the main function used with GERTi to open a socket to another computer to read and write data. Further details on how to manage a socket afterwards is covered in the next section of this page (Coming Soon ™️ ). OpenSocket takes 3 arguments. 
 1. The GERT address of the destination. This may either be a GERTc address (e.g. 1865.1731:0.1) if you want to talk across GERTe, or a GERTi address (e.g. 1.105) for talking on the same GERTi network.
