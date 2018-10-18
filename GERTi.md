@@ -47,11 +47,20 @@ This returns a table of neighboring GERTi Clients that can be directly contacted
 &nbsp;
 
 GERTi.**send**(): does not return
-This function allows you to send messages directly to a neighboring computer. This offers lower latency than opening a socket, but does not offer buffering and only works with computers that can directly speak to each other. (Section WIP)
+
+This function allows you to send messages directly to a neighboring computer. This offers lower latency than opening a socket, but does not offer buffering and only works with computers that can directly speak to each other. The function takes two arguments.
+
+1. Destination: The GERT address of the receiving computer.
+2. Data: The data you want to send. It must be transmittable over a modem card, so unserialized tables and functions are not supported. To send a table, please serialize it first and then use GERTi.send()
+
+    GERTi.send(0.1, "Hello!")
+
+The above example will send a message to the neighboring computer of 0.1, with the message "Hello." A computer on the receiving end merely needs to listen to GERTData events to see the message. For information on using the event system, please see the "Using Events" section of this page.
 
 &nbsp;
 
 GERTi.**openSocket**(): socket object
+
 This is the main function used with GERTi to open a socket to another computer to read and write data. Further details on how to manage a socket afterwards is covered in the next section of this page (Coming Soon ™️ ). OpenSocket takes 3 arguments. 
 1. The GERT address of the destination. This may either be a GERTc address (e.g. 1865.1731:0.1) if you want to talk across GERTe, or a GERTi address (e.g. 1.105) for talking on the same GERTi network.
 2. DoEvent. If the ConnectionID will be specified, a value must always be passed in, but DoEvent will always be set to true in GERT v1.1. The parameter is kept for backwards compatibility with legacy programs.
