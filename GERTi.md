@@ -53,7 +53,7 @@ This function allows you to send messages directly to a neighboring computer. Th
 1. Destination: The GERT address of the receiving computer.
 2. Data: The data you want to send. It must be transmittable over a modem card, so unserialized tables and functions are not supported. To send a table, please serialize it first and then use GERTi.send()
 
-    GERTi.send(0.1, "Hello!")
+`    GERTi.send(0.1, "Hello!")`
 
 The above example will send a message to the neighboring computer of 0.1, with the message "Hello." A computer on the receiving end merely needs to listen to GERTData events to see the message. For information on using the event system, please see the "Using Events" section of this page.
 
