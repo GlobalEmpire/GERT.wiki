@@ -72,3 +72,12 @@ Example:
     local socket2 = GERTi.openSocket(1095.1095:1096.1096, true, 1500)
 
 The first line will open a socket over the local GERTi network to the computer with an address of 0.2, and on Connection ID 5. The second line will open a socket over the GERTe internetwork to GERTe endpoint 1095.1095, and the GERTi Node on that endpoint with the address of 1096.1096. The Connection ID in that connection is 1500
+
+# Managing a GERT Socket  
+For the purposes of this section, we will assume you have a socket variable named "socket," with a destination of address 0.2, and an origination of address 0.1. The connection ID for this socket is 1. After opening the socket, you interact with the data stream by calling functions provided by the socket. A GERT socket supports 3 simple operations.
+
+### 1) socket:read()
+
+### 2) socket:write()
+
+### 3) socket:close()
