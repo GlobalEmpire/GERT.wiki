@@ -76,8 +76,8 @@ The first line will open a socket over the local GERTi network to the computer w
 # Managing a GERT Socket  
 For the purposes of this section, we will assume you have a socket variable named "socket," with a destination of address 0.2, and an origination of address 0.1. The connection ID for this socket is 1. After opening the socket, you interact with the data stream by calling functions provided by the socket. A GERT socket supports 3 simple operations.
 
-### 1) socket:read()
+1) socket:*read*()
 
-### 2) socket:write()
+2) socket:*write*()
 
-### 3) socket:close()
+3) socket:*close*()
