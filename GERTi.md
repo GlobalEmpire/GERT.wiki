@@ -69,7 +69,7 @@ This is the main function used with GERTi to open a socket to another computer t
 Example:
 
     local socket1 = GERTi.openSocket(0.2, true, 5)
-    local socket2 = GERTi.openSocket(1095.1095:1096.1096, true, 1500)
+    local socket2 = GERTi.openSocket("1095.1095:1096.1096", true, 1500)
 
 The first line will open a socket over the local GERTi network to the computer with an address of 0.2, and on Connection ID 5. The second line will open a socket over the GERTe internetwork to GERTe endpoint 1095.1095, and the GERTi Node on that endpoint with the address of 1096.1096. The Connection ID in that connection is 1500
 
