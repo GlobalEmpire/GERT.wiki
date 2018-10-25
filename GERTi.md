@@ -79,14 +79,13 @@ GERT uses 2 events to allow for asynchronous networking and message processing.
 1) **GERTConnectionID** (eventName, originAddress, connectionID) 
 This event is fired whenever a connection is opened to the computer. In addition to the event name, it provides the originAddress and connectionID parameters, which identify what computer open the connection and what connectionID they used. This can be useful for a server providing services, as it can wait for a client to open a connection, and then open a socket to the client with the same connectionID.
 
-```local function waitForSocket(eventName, originAddress, connectionID)
+```
+local function waitForSocket(eventName, originAddress, connectionID)
   print("Received an incoming connection from computer: "..originAddress.." on connectionID: "..connectionID)
   local newSocket = GERTi.openSocket(originAddress, true, connectionID)
 end
 event.listen("GERTConnectionID", waitForSocket)
 ```
-
-&nbsp
 
 # Managing a GERT Socket  
 For the purposes of this section, we will assume you have a socket variable named "socket," with a destination of address 0.2, and an origination of address 0.1. The connection ID for this socket is 1. After opening the socket, you interact with the data stream by calling functions provided by the socket. A GERT socket supports 3 simple operations.
