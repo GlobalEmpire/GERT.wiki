@@ -61,7 +61,7 @@ The above example will send a message to the neighboring computer of 0.1, with t
 
 GERTi.**openSocket**(): socket object
 
-This is the main function used with GERTi to open a socket to another computer to read and write data. Further details on how to manage a socket afterwards is covered in the next section of this page (Coming Soon ™️ ). OpenSocket takes 3 arguments. 
+This is the main function used with GERTi to open a socket to another computer to read and write data. Further details on how to manage a socket afterwards is covered in the Managing Sockets section of this page (Coming Soon ™️ ). OpenSocket takes 3 arguments. 
 1. The GERT address of the destination. This may either be a GERTc address (e.g. 1865.1731:0.1) if you want to talk across GERTe, or a GERTi address (e.g. 1.105) for talking on the same GERTi network.
 2. DoEvent. If the ConnectionID will be specified, a value must always be passed in, but DoEvent will always be set to true in GERT v1.1. The parameter is kept for backwards compatibility with legacy programs.
 3. ConnectionID. Optional. If a specific ID is required, like when a computer needs to open a socket to another computer that has opened a socket first, it may be an integer. If a specific ID is not required, a value need not be passed in.
@@ -72,6 +72,20 @@ Example:
     local socket2 = GERTi.openSocket("1095.1095:1096.1096", true, 1500)
 
 The first line will open a socket over the local GERTi network to the computer with an address of 0.2, and on Connection ID 5. The second line will open a socket over the GERTe internetwork to GERTe endpoint 1095.1095, and the GERTi Node on that endpoint with the address of 1096.1096. The Connection ID in that connection is 1500
+
+# GERT events
+GERT uses 2 events to allow for asynchronous networking and message processing.
+
+1) **GERTConnectionID** (eventName, originAddress, connectionID) 
+This event is fired whenever a connection is opened to the computer. In addition to the event name, it provides the originAddress and connectionID parameters, which identify what computer open the connection and what connectionID they used. This can be useful for a server providing services, as it can wait for a client to open a connection, and then open a socket to the client with the same connectionID.
+
+`local function waitForSocket(eventName, originAddress, connectionID)`
+  `print("Received an incoming connection from computer: "..originAddress.." on connectionID: "..connectionID)`
+  `local newSocket = GERTi.openSocket(originAddress, true, connectionID)`
+`end`
+`event.listen("GERTConnectionID", waitForSocket)`
+
+&nbsp
 
 # Managing a GERT Socket  
 For the purposes of this section, we will assume you have a socket variable named "socket," with a destination of address 0.2, and an origination of address 0.1. The connection ID for this socket is 1. After opening the socket, you interact with the data stream by calling functions provided by the socket. A GERT socket supports 3 simple operations.
