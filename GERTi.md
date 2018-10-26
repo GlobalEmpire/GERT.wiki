@@ -112,8 +112,16 @@ This function will also fire whenever a data packet is received by the computer,
 # Managing a GERT Socket  
 For the purposes of this section, we will assume you have a socket variable named "socket," with a destination of address 0.2, and an origination of address 0.1. The connection ID for this socket is 1. After opening the socket, you interact with the data stream by calling functions provided by the socket. A GERT socket supports 3 simple operations.
 
-1) socket:**read**()
+1) socket:**read**([flag])
+This function is to read data from the socket. If no data packets are available or there is no incoming connection from the other end yet, an empty table is returned. Otherwise, a table of data packets with numerical indices from 1 to 20 is returned. If the flag 2 is passed, the read will not be destructive. Otherwise, the buffer will be cleared on each read. If 20 stored packets are present in the socket buffer when another one arrives, the oldest packet will be dropped and the others will be pushed forward in the queue.
 
-2) socket:**write**()
+```
+local data = socket:read(2)
+print("The first data packet is: "..data[1])
+local data = socket:read()
+print("The queue is now flushed, and the first data packet is: "..data[1])
+```
+
+2) socket:**write**(data)
 
 3) socket:**close**()
