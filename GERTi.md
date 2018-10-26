@@ -19,7 +19,7 @@ For programs and users to interact with GERTi (and GERTe), they will need to use
 
 &nbsp;
 
-GERTi.**getAddress**(): string
+GERTi.**getAddress**(): floating point number
 
 This returns the GERTi address of the client. It will be in the format of xxxx.yyyy, with leading 0's deleted. Examples include: 0.1 and 105.4091. Addresses start at 0.1 and increment up to 4095.4095, which allows for over 16 million clients connected to a single GERTi network.
 
