@@ -55,7 +55,7 @@ This function allows you to send messages directly to a neighboring computer. Th
 
 `    GERTi.send(0.1, "Hello!")`
 
-The above example will send a message to the neighboring computer of 0.1, with the message "Hello." A computer on the receiving end merely needs to listen to GERTData events to see the message. For information on using the event system, please see the "Using Events" section of this page.
+The above example will send a message to the neighboring computer of 0.1, with the connectionID -1, and with the message "Hello." A computer on the receiving end merely needs to listen to GERTData events to see the message. For information on using the event system, please see the "Using Events" section of this page.
 
 &nbsp;
 
@@ -81,12 +81,34 @@ This event is fired whenever a connection is opened to the computer. In addition
 
 ```
 local function waitForSocket(eventName, originAddress, connectionID)
-  print("Received an incoming connection from computer: "..originAddress.." on connectionID: "..connectionID)
+  print("Received an incoming connection from computer: "..originAddress.." with connectionID: "..connectionID)
   local newSocket = GERTi.openSocket(originAddress, true, connectionID)
 end
 event.listen("GERTConnectionID", waitForSocket)
 ```
 
+2) **GERTData** (eventName, originAddress, connectionID, [data])
+This event is fired whenever a Data packet is delivered to this computer. It only fires on the endpoints of a connection, not any intermediary relays. If the packet is part of a connection between two computers, the last data argument is omitted, and the message must be read by a socket connected to the origin computer over the same address.
+```
+local function waitForData(eventName, originAddress, connectionID)
+  print("Received and incoming data packet from computer: "..originAddress.." for connectionID: "..connectionID)
+  local data = socket1:read()
+  print(data[1])
+end
+event.listen("GERTData", waitForData)
+```
+
+This function will fire whenever a data packet is received by the computer. A more advanced function can incorporate address and connectionID sorting so that only the correct socket gets read. After the function is called, it prints the origin address and connectionID, then reads the socket. The data is then printed to the screen. For more details on operating sockets, please see the following section.
+
+```
+local function waitForData(eventName, originAddress, connectionID, data)
+  print("Received and incoming data packet from computer: "..originAddress.." for connectionID: "..connectionID)
+  print("The received data is: "..data)
+end
+event.listen("GERTData", waitForData)
+```
+This function will also fire whenever a data packet is received by the computer, but it assumes that the incoming data packet was sent by calling GERTi.send() on the transmitting computer. As GERTi.send() does not rely on sockets, the data is embedded into the event as the 4th argument. The function retrieves that and prints the data directly. GERTi.send() data packets always have a Connection ID of -1, so they can be filtered accordingly.
+ 
 # Managing a GERT Socket  
 For the purposes of this section, we will assume you have a socket variable named "socket," with a destination of address 0.2, and an origination of address 0.1. The connection ID for this socket is 1. After opening the socket, you interact with the data stream by calling functions provided by the socket. A GERT socket supports 3 simple operations.
 
