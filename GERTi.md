@@ -123,5 +123,13 @@ print("The queue is now flushed, and the first data packet is: "..data[1])
 ```
 
 2) socket:**write**(data)
+This function is to write data to the socket. It will accept any data that can be sent over a regular modem message, but tables must be serialized first and functions are not accepted.
+
+```
+local data = "My program works."
+socket:write(data)
+```
+This will transmit the string to the computer on the other end of the socket, where it can be read and processed.
 
 3) socket:**close**()
+This function will close the socket. Closing a socket before your program ends is recommended for housekeeping. GERT will automatically close a socket when a computer shuts down, but if the computer runs out of power or the case button is pushed, proper shutdown is not possible. Calling socket:close() prevents the possibility of any unusual and undefined behavior.
