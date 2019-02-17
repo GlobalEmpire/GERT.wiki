@@ -1,69 +1,62 @@
-### 1. Introduction
+### I. Introduction
 GERTi, is a networking protocol for OpenComputers that provides networking services across wired cards, wireless cards, and linked cards. 
 While the complete GERT protocol allows for communication across the Internet, GERTi is only for communication within a Minecraft Server/World. 
 This document explains the working of the backend and API offered on OpenOS, to help Operating System developers provide their own version of GERTi. 
-Full backend implementation is mandatory, but offering an identical API to the official OpenOS version is only recommended. This means that support 
+A certain level of backend implementation is mandatory, but offering an identical API to the official OpenOS version is only recommended. This means that support 
 for connections, paths, and message handling is required, but offering sockets is not required.
 
-### 2. Compatibility.
+### II. Compatibility.
 All implementations of GERTi will be interoperable and fully compatible, due to implementation of the same backend. GERTi can be made fully
 compatible with GERTe by installing the GERTeAPI on the GERTiMNC.
 
-### 3. Technical Terminology
+### III. Technical Terminology
 Terms found in the Terms section at https://github.com/GlobalEmpire/GERT/wiki/GERTi will not be re-listed here, with the exception of API.
 
 **API**: The GERTi API is the forward facing API that programmers developing programs for GERTi will call. An in-depth feature discussion is in
-Section 4, but it provides functionality such as sockets, determining a computer's address, and more. Although not recommended, this may vary across
+Section 5, but it provides functionality such as sockets, determining a computer's address, and more. Although not recommended, this may vary across
 OS implementations of GERTi
 
-**Backend**: 
+**Backend**: The GERTi backend is the collection of functions and event handlers that are responsible for handling everything from data transmission, to
+network node management. The backend is not designed to be accessible to programmers utilizing GERTi, and must support the same functionality across GERTi
+implementations.
 
-### 4. GERTi API
-### 5. GERTi Backend (out of date)
-  A. Premise
-    GERTi provides a simple, distributed and powerful network for OC computers inside of a minecraft server. GERTi handles the networking
-    of OC computers to each other, and when enabled by an appropriate protocol (e.g. GERTe) can connect to computers outside of a
-    minecraft server.
-    
-  B. Implementation overview
-    Upon startup, a GERTi enabled computer will use all available communication channels to attempt to reach a gateway through up to 2
-    intermediate computers. This currently allows for around 16 million clients on any GERTi network.
-    
-  C. Implementation details
-    Startup:
-    1. Upon startup, a GERTi enabled computer checks for tunnel cards and wired/wireless network cards.
-    2. If it has a linked card, attempt to check for a GERTi computer on the other end by transmitting "AddNeighbor".
-    3. If it has a wired/wireless card, do a broadcast on port 4378 with the message "AddNeighbor" to look for GERTi enabled computers.
-    4. Listen for "RETURNSTART" from neighboring computers.
-    5. Set this computer's tier to that of the lowest GERTi channel number's tier plus 1.
-    6. Engage listener so that other computers that send out broadcasts can connect through this computer.
-      6a. On startup message reception, reply with computer Tier number, network card UUID, if this computer is tier 0/1/2.
-    7. Forward local database connections up through chain to gateway.
-    
-    Communication
-    1. Upon inter-server communication requests from within the computer, attempt to connect to gateway, either directly, or through the
-    highest ranked parent node.
-      1a. If gateway acknowledges connection, forward data through it, and out of the network.
-      1b. If gateway does not respond, report an error.
-    2. Upon inter-server communication request from a child node, follow step 1.
-    3. Upon infra-server communication request from within the computer, attempt to lookup target network card UUID in local database.
-      3a. If UUID is found, transmit directly, skip rest of 3.
-      3b. If UUID is not found, request parent node to look up UUID in its local database.
-      3c. If parent does not respond, report error.
-    4. Upon infra-server communication request from a child node, attempt to lookup target network card UUID in local database.
-      4a. If UUID is found, attempt to open connection to network card, and notify child of success.
-      4b. If UUID is not found, request parent node to look up UUID in its local database.
-      4c. If parent does not respond, report error.
-   D. GERTi Gateway operation
-    Startup:
-    1. Register event listener to listen for new clients.
-    2. Attempt to connect to external routing protocol (GERTe preferred, but not necessary)
-    3. Collect and organize routing table and paths to every child node.
-    
-    Communication:
-    1. Upon infra-server communication request from a child node, look up most efficient (fewest hops) path to requested node.
-      1a. If path found and verified, route communication to destination
-      1b. If no paths found, report error.
-    2. Upon inter-server communication request from a child node, prepare Ocranet cell for transmission to external routing protocol.
-	2a. If external protocol not available, send FAIL cell.
-Revision 1.1 Draft 1 created on February 17, 2019
+**Connection**: A GERT connection only exists at the two endpoints of the connection. A connection is defined by its beginning, ending, connection ID, order
+variable, and any stored data.
+
+**Modem**: From this point on, a modem is assumed to include wired cards, wireless cards, and linked cards unless specified otherwise.
+
+**Neighbor**: A neighbor is a node that is directly reachable from a specified node. That is, a regular modem.send will work for transmitting a message.
+
+**Official Implementation**: The official implementation is the OpenOS implementation of GERT found in the Global Empire GERT GitHub repository.
+
+**Path**: A GERTi path exists between two connection endpoints and is just a table entry specifying the next node a packet associated with a given pair of computers
+needs to move to. A path is defined by its origination, destination, the modem address of the next computer to send a message to, and the port needed.
+While there may be multiple connections between any given two computers, they will only have one path, as it sits below the connection layer.
+
+**Tier**: The tier of a node is a measure of how many hops it will take to get to a MNC. Tiers higher than 3 can not exist, which means any node is at most seven
+hops away from each other.
+
+### IV. GERTi Client Backend
+  A. Stored data
+  	1. The Neighbor Table
+		A node must keep a record of the next node on the path to the MNC. A table of neighbors is recommended to improve performance and reduce potential network
+		bottlenecking. The official implementation utilizes a table indexed by a neighbor's GERTi address, with fields for the modem address, port, and tier. The 
+		port field is used as a means of quickly keeping track of whether the neighbor is using either a linked card, or a wired/wireless card.
+	2. The Connection Table
+		A node must support at least one open connection. If only one connection at a time is supported, a simple data structure can be used, and the node can be
+		configured to refuse any further connection attempts. If the implementation supports more than one connection, a table structure may be used to store
+		connections. The official implementation uses a set of subtables indexed by destination, origin, and then connection ID. The data and order variables are
+		stored as further subtables in a connection.
+	
+### V. GERTi API
+(Coming Soon)
+
+### VI. GERTiMNC Functionality
+  A. Differences from GERTi Client
+  	1. The GERTiMNC utilizes more complex data structures than a GERTiClient to allow for storing every node in the network, and keeping track of their heirarchical
+		relationships. 
+	2. It includes file I/O capability to allow for storing GERTi addresses. 
+	3. It has no API.
+	4. It integrates optional GERTe functionality.
+  B. (Coming Soon)
+Revision 1.1 Draft 2 created on February 17, 2019
