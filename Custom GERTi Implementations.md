@@ -18,7 +18,7 @@ compatible with GERTe by installing the GERTeAPI on the GERTiMNC.
 
 ### 5. GERTi Operation
   A. Premise
-    GERTi provides a simple, distributed, powerful, network for OC computers inside of a minecraft server. GERTi handles the networking
+    GERTi provides a simple, distributed and powerful network for OC computers inside of a minecraft server. GERTi handles the networking
     of OC computers to each other, and when enabled by an appropriate protocol (e.g. GERTe) can connect to computers outside of a
     minecraft server.
     
