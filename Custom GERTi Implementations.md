@@ -1,22 +1,25 @@
-Revision 1.1 Draft 1 February 17, 2019
-
 ### 1. Introduction
-GERTi, short for Globally Engineered Routing Technology internal, is a networking protocol for OpenComputers that provides networking services 
-across wired cards, wireless cards, and linked cards. While the complete GERT protocol allows for communication across the Internet, GERTi is
-only for communication within a Minecraft Server/World. This document explains the working of the backend and API offered on OpenOS, to help
-Operating System developers provide their own version of GERTi. Full backend implementation is mandatory, but offering an identical API to
-the official OpenOS version is only recommended. This means that support for connections, paths, and message handling is required, but offering
-sockets is not required.
+GERTi, is a networking protocol for OpenComputers that provides networking services across wired cards, wireless cards, and linked cards. 
+While the complete GERT protocol allows for communication across the Internet, GERTi is only for communication within a Minecraft Server/World. 
+This document explains the working of the backend and API offered on OpenOS, to help Operating System developers provide their own version of GERTi. 
+Full backend implementation is mandatory, but offering an identical API to the official OpenOS version is only recommended. This means that support 
+for connections, paths, and message handling is required, but offering sockets is not required.
 
 ### 2. Compatibility.
 All implementations of GERTi will be interoperable and fully compatible, due to implementation of the same backend. GERTi can be made fully
 compatible with GERTe by installing the GERTeAPI on the GERTiMNC.
 
 ### 3. Technical Terminology
+Terms found in the Terms section at https://github.com/GlobalEmpire/GERT/wiki/GERTi will not be re-listed here, with the exception of API.
 
+**API**: The GERTi API is the forward facing API that programmers developing programs for GERTi will call. An in-depth feature discussion is in
+Section 4, but it provides functionality such as sockets, determining a computer's address, and more. Although not recommended, this may vary across
+OS implementations of GERTi
 
+**Backend**: 
 
-### 5. GERTi Operation
+### 4. GERTi API
+### 5. GERTi Backend (out of date)
   A. Premise
     GERTi provides a simple, distributed and powerful network for OC computers inside of a minecraft server. GERTi handles the networking
     of OC computers to each other, and when enabled by an appropriate protocol (e.g. GERTe) can connect to computers outside of a
@@ -63,3 +66,4 @@ compatible with GERTe by installing the GERTeAPI on the GERTiMNC.
       1b. If no paths found, report error.
     2. Upon inter-server communication request from a child node, prepare Ocranet cell for transmission to external routing protocol.
 	2a. If external protocol not available, send FAIL cell.
+Revision 1.1 Draft 1 created on February 17, 2019
