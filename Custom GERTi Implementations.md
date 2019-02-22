@@ -60,48 +60,57 @@ hops away from each other.
 		
   B. Connectivity Support
   
-    Any GERTi implementation must support connecting over wired, wireless, and linked cards. This will allow for a user to install GERTi without worrying about 
-    what network interface they need to use. The official implementation provides this support by checking for and then registering a wired/wireless and/or linked 
-    card. If a network card is detected, it checks for wireless connectivity and automatically tries to set an appropriate signal strength. The "transInfo" 
-    function checks the port of an outgoing data request, and then determines the appropriate interface. Linked card traffic can always be distinguished due to the 
-    port always being 0.
+   Any GERTi implementation must support connecting over wired, wireless, and linked cards. This will allow for a user to install GERTi without worrying about 
+   what network interface they need to use. The official implementation provides this support by checking for and then registering a wired/wireless and/or linked 
+   card. If a network card is detected, it checks for wireless connectivity and automatically tries to set an appropriate signal strength. The "transInfo" 
+   function checks the port of an outgoing data request, and then determines the appropriate interface. Linked card traffic can always be distinguished due to the 
+   port always being 0.
    
   C. GERTi Message Flags
    
    1. Definition
+   
 		GERTi Message Flags are modem messages sent by GERTi nodes at various points during their lifetimes that are used to trigger responses in other nodes. GERTi 
 		Message Flags can be checked for by reading the first "data" parameter of any modem_message event, that is the first parameter after the packet 
 		identification parameters. An implementation must support the full suite of message flags.
 		
    2. CloseConnection
+   
 		This flag is used to indicate when a connection should be closed. The proper behavior is to close the connection if it ends in this node, or to forward on 
 		the message to the next hop in the path
 		
    3. Data
+   
 		This flag is used to indicate an incoming data packet. This flag is further discussed in Section F, "Data Handling."
 		
    4. NewNode
+   
 		This flag is used to indicate a new node joining the network, but before it has received a GERTi address. A node must respond by transmitting its GERTi
 		address and tier. Storing the neighbor at this time is not recommended as the new node does not have a GERTi address or tier yet.
 		
    5. OpenRoute
+   
 		This flag is fired whenever a connection is being opened from another GERTi node. This flag is further discussed in Section E, "Connection Opening."
 		
    6. RemoveNeighbor
+   
 		This flag is fired whenever another node is attempting to disconnect from the network. This should be handled by deleting the node from the neighbor table 
 		if it is a neighbor. Whether it is a neighbor or not, the RemoveNeighbor flag should be transmitted to the highest tier neighbor this node posseses, so 
 		that the MNC can update its master records.
 		
    7. RegisterNode
+   
 		This flag is used to indicate that another node is attempting to acquire a GERTi address. This flag should be transmitted to the highest tier neighbor this
 		node posseses, and it should await a "RegisterComplete" flag. Once the "RegisterComplete" flag is received, it should be retransmitted back to where the
 		"RegisterNode" flag came from. This will allow a new node to receive its GERTi address.
 		
    8. RETURNSTART
+   
 		This flag represents the final part of the startup phase for a GERTi node. At this point, a new node contacts all of its neighbors and informs them of its
 		GERTi address and tier. It is at this point that a neighbor should be entered into the neighbor table.
 		
    9. Receiving Packets
+   
 		This is not a flag. However, a simple packet reception function can be set up to receive a modem_message event or equivalent, and then check for a GERTi 
 		Message Flag. A table of flag handlers can be stored and then called based on the flag set in the message. While having this exact setup is not necessary,
 		it is how it is done in the official implementation.
