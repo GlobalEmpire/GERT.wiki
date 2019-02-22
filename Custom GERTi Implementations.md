@@ -38,28 +38,28 @@ hops away from each other.
 
 ### IV. GERTi Client Backend
   A. Stored data
-  	1. The Neighbor Table
+   1. The Neighbor Table
 			A node must keep a record of the next node on the path to the MNC. A table of neighbors is recommended to improve performance and reduce potential network
 			bottlenecking. The official implementation utilizes a table indexed by a neighbor's GERTi address, with fields for the modem address, port, and tier. The 
 			port field is used as a means of quickly keeping track of whether the neighbor is using either a linked card, or a wired/wireless card.
-		&nbsp
-    2. The Connection Table
+    
+   2. The Connection Table
 		  A node must support at least one open connection. If only one connection at a time is supported, a simple data structure can be used, and the node can be
 		  configured to refuse any further connection attempts. If the implementation supports more than one connection, a table structure may be used to store
 		  connections. The official implementation uses a set of subtables indexed by destination, origin, and then connection ID. The data and order variables are
 		  stored as further subtables in a connection.
-		&nbsp
-    3. The Path Table
+    
+   3. The Path Table
 		  The path table is used to store paths. A node must support multiple paths to allow for proper network functionality. The official implementation organizes
 		  paths in a table with indexes of origination and then destination. Each path stores the modem address of the next hop, and the port used to connect to that
 		  modem.
-    &nbsp
-    4. The Data Table
+    
+   4. The Data Table
 		  It is not required for an implementation to internally store data, but it is strongly recommended, as this will allow for buffering data, re- 
 		  ordering, and good socket support. The official implementation stores the data table inside of a connection table entry, but this is not mandatory.
 		
   B. Connectivity Support
-  &nbsp
+  
     Any GERTi implementation must support connecting over wired, wireless, and linked cards. This will allow for a user to install GERTi without worrying about 
     what network interface they need to use. The official implementation provides this support by checking for and then registering a wired/wireless and/or linked 
     card. If a network card is detected, it checks for wireless connectivity and automatically tries to set an appropriate signal strength. The "transInfo" 
