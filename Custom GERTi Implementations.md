@@ -59,11 +59,12 @@ hops away from each other.
 		ordering, and good socket support. The official implementation stores the data table inside of a connection table entry, but this is not mandatory.
 		
   B. Connectivity Support
-   	Any GERTi implementation must support connecting over wired, wireless, and linked cards. This will allow for a user to install GERTi without worrying about 
-	what network interface they need to use. The official implementation provides this support by checking for and then registering a wired/wireless and/or linked 
-	card. If a network card is detected, it checks for wireless connectivity and automatically tries to set an appropriate signal strength. The "transInfo" 
-	function checks the port of an outgoing data request, and then determines the appropriate interface. Linked card traffic can always be distinguished due to the 
-	port always being 0.
+  
+   Any GERTi implementation must support connecting over wired, wireless, and linked cards. This will allow for a user to install GERTi without worrying about 
+   what network interface they need to use. The official implementation provides this support by checking for and then registering a wired/wireless and/or linked 
+   card. If a network card is detected, it checks for wireless connectivity and automatically tries to set an appropriate signal strength. The "transInfo" 
+   function checks the port of an outgoing data request, and then determines the appropriate interface. Linked card traffic can always be distinguished due to the 
+   port always being 0.
    
   C. GERTi Message Flags
    
