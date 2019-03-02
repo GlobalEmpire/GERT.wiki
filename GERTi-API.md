@@ -56,7 +56,7 @@ The above example will send a message to the neighboring computer of 0.1, with t
 
 GERTi.**openSocket**(): socket object
 
-This is the main function used with GERTi to open a socket to another computer to read and write data. Further details on how to manage a socket afterwards is covered in the Managing Sockets section of this page (Coming Soon ™️ ). OpenSocket takes 3 arguments. 
+This is the main function used with GERTi to open a socket to another computer to read and write data. Further details on how to manage a socket afterwards is covered in the Managing Sockets section of this page. openSocket takes 3 arguments. 
 1. The GERT address of the destination. This may either be a GERTc address (e.g. 1865.1731:0.1) if you want to talk across GERTe, or a GERTi address (e.g. 1.105) for talking on the same GERTi network.
 2. DoEvent. If the ConnectionID will be specified, a value must always be passed in, but DoEvent will always be set to true in GERT v1.1. The parameter is kept for backwards compatibility with legacy programs.
 3. ConnectionID. Optional. If a specific ID is required, like when a computer needs to open a socket to another computer that has opened a socket first, it may be an integer. If a specific ID is not required, a value need not be passed in.
@@ -108,7 +108,8 @@ This function will also fire whenever a data packet is received by the computer,
 For the purposes of this section, we will assume you have a socket variable named "socket," with a destination of address 0.2, and an origination of address 0.1. The connection ID for this socket is 1. After opening the socket, you interact with the data stream by calling functions provided by the socket. A GERT socket supports 3 simple operations.
 
 1) socket:**read**([flag])
-This function is to read data from the socket. If no data packets are available or there is no incoming connection from the other end yet, an empty table is returned. Otherwise, a table of data packets with numerical indices from 1 to 20 is returned. If the flag 2 is passed, the read will not be destructive. Otherwise, the buffer will be cleared on each read. If 20 stored packets are present in the socket buffer when another one arrives, the oldest packet will be dropped and the others will be pushed forward in the queue.
+This function is to read data from the socket. If no data packets are available or there is no incoming connection from the other end yet, an empty table is returned. Otherwise, a table of data packets with numerical indices from 1 to 20 is returned. If the flag 2 is passed, the read will not be destructive. Otherwise, the buffer will be cleared on each read. If 20 stored packets are present in the socket buffer when another one arrives, the oldest packet will be dropped and the others will be pushed forward in the queue. GERTi supports message re-ordering, and if a message is received and determined to be out of
+order, the buffer will be re-ordered accordingly. If maximum reliability is desired, a slight delay before destructively reading the buffer to allow for all messages to be received and ordered is recommended.
 
 ```
 local data = socket:read(2)

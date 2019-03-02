@@ -1,5 +1,16 @@
-<!--- Someone make this page! -->
 # GERT Documentation
-Welcome to the Globally Engineered Routing Technology (GERT) wiki! While we try to ensure that information is as complete as possible, documentation is an ongoing project and may be out of date or incomplete. Please feel free to contact MajGenRelativity on IRC or Discord to request additions.
+Welcome to the Globally Engineered Routing Technology (GERT) wiki! This documents the protocol and physical network setup.
 
-For information on GERTi internal protocol, please see the [GERTi](https://github.com/GlobalEmpire/GERT/wiki/GERTi) page. For information on GERTe external protocol, please see the [GERTe](https://github.com/GlobalEmpire/GERT/wiki/External-(GERTe)) page.
+GERTi Features:
+
+GERTe Features:
+
+For more information on the GERTi API (start here if you're new), please see the [GERTi](https://github.com/GlobalEmpire/GERT/wiki/GERTi-API) page. For information on the GERTi Backend, please see [GERTi Backend](https://github.com/GlobalEmpire/GERT/wiki/Custom-GERTi-Implementations). For information on setting 
+up OC Computers to support GERT, please see [Setting Up GERT](https://github.com/GlobalEmpire/GERT/wiki/Setting-up-a-GERT-Network)
+
+For information on the GERTe protocol, please see the [GERTe](https://github.com/GlobalEmpire/GERT/wiki/External-(GERTe)) page.
+
+Documentation Status:
+GERTe: Ongoing
+[GERTi API](https://github.com/GlobalEmpire/GERT/wiki/GERTi-API): Current as of v1.1
+[GERTi Backend](https://github.com/GlobalEmpire/GERT/wiki/Custom-GERTi-Implementations): Ongoing. Written documentation is current as of v1.1
