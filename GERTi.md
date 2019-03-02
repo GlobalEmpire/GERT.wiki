@@ -17,13 +17,11 @@ GERTi (Globally Engineered Routing Technology internal) handles passing messages
 # The GERTi API:
 For programs and users to interact with GERTi (and GERTe), they will need to use the GERTiClient API in their programs. To do so, merely include GERTiClient.lua in your /lib folder, require the API, and it will automatically load and try to join a network. Documentation of each public function in the API follows:
 
-&nbsp;
 
 GERTi.**getAddress**(): floating point number
 
 This returns the GERTi address of the client. It will be in the format of xxxx.yyyy, with leading 0's deleted. Examples include: 0.1 and 105.4091. Addresses start at 0.1 and increment up to 4095.4095, which allows for over 16 million clients connected to a single GERTi network.
 
-&nbsp;
 
 GERTi.**getConnections**():table
 
@@ -34,7 +32,6 @@ This returns a table of all currently open connections on the computer, whether 
 
 This will get a list of all open connections originating from the     computer with an address of 0.2, and with a destination of the computer with an address of 0.1.
 
-&nbsp;
 
 GERTi.**getNeighbors**(): table
 
@@ -44,7 +41,6 @@ This returns a table of neighboring GERTi Clients that can be directly contacted
     local node1 = myTable[0.1]
     print("Node modem address is "..node1["add"]..", the port is "..node1["port"]..", and the tier is "..node1["tier"])
 
-&nbsp;
 
 GERTi.**send**(): does not return
 
@@ -57,7 +53,6 @@ This function allows you to send messages directly to a neighboring computer. Th
 
 The above example will send a message to the neighboring computer of 0.1, with the connectionID -1, and with the message "Hello." A computer on the receiving end merely needs to listen to GERTData events to see the message. For information on using the event system, please see the "Using Events" section of this page.
 
-&nbsp;
 
 GERTi.**openSocket**(): socket object
 

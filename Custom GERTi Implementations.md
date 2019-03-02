@@ -1,15 +1,15 @@
-### I. Introduction
+## I. Introduction
 GERTi, is a networking protocol for OpenComputers that provides networking services across wired cards, wireless cards, and linked cards. 
 While the complete GERT protocol allows for communication across the Internet, GERTi is only for communication within a Minecraft Server/World. 
 This document explains the working of the backend and API offered on OpenOS, to help Operating System developers provide their own version of GERTi. 
 A certain level of backend implementation is mandatory, but offering an identical API to the official OpenOS version is only recommended. This means that support 
 for connections, paths, and message handling is required, but offering sockets is not required.
 
-### II. Compatibility.
+## II. Compatibility.
 All implementations of GERTi will be interoperable and fully compatible, due to implementation of the same backend. GERTi can be made fully
 compatible with GERTe by installing the GERTeAPI on the GERTiMNC.
 
-### III. Technical Terminology
+## III. Technical Terminology
 Terms found in the Terms section at https://github.com/GlobalEmpire/GERT/wiki/GERTi will not be re-listed here, with the exception of API.
 
 **API**: The GERTi API is the forward facing API that programmers developing programs for GERTi will call. An in-depth feature discussion is in
@@ -36,8 +36,8 @@ While there may be multiple connections between any given two computers, they wi
 **Tier**: The tier of a node is a measure of how many hops it will take to get to a MNC. Tiers lower than 3 can not exist, which means any node is at most seven
 hops away from each other.
 
-### IV. GERTi Client Backend
-  A. Stored data
+## IV. GERTi Client Backend
+### A. Stored data
    1. The Neighbor Table
 			A node must keep a record of the next node on the path to the MNC. A table of neighbors is recommended to improve performance and reduce potential network
 			bottlenecking. The official implementation utilizes a table indexed by a neighbor's GERTi address, with fields for the modem address, port, and tier. The 
@@ -58,7 +58,7 @@ hops away from each other.
 		  It is not required for an implementation to internally store data, but it is strongly recommended, as this will allow for buffering data, re- 
 		  ordering, and good socket support. The official implementation stores the data table inside of a connection table entry, but this is not mandatory.
 		
-  B. Connectivity Support
+###  B. Connectivity Support
   
    Any GERTi implementation must support connecting over wired, wireless, and linked cards. This will allow for a user to install GERTi without worrying about 
    what network interface they need to use. The official implementation provides this support by checking for and then registering a wired/wireless and/or linked 
@@ -66,7 +66,7 @@ hops away from each other.
    function checks the port of an outgoing data request, and then determines the appropriate interface. Linked card traffic can always be distinguished due to the 
    port always being 0.
    
-  C. GERTi Message Flags
+###  C. GERTi Message Flags
    
    1. Definition
    
@@ -115,7 +115,7 @@ hops away from each other.
 		Message Flag. A table of flag handlers can be stored and then called based on the flag set in the message. While having this exact setup is not necessary,
 		it is how it is done in the official implementation.
 		
-  D. Startup and Shutdown
+###  D. Startup and Shutdown
    
    1. Definition
 		GERTi uses a 3 phase startup procedure and 2 phase shutdown shutdown procedure. This allows for graceful adjustment of the network. The startup and 
@@ -125,21 +125,21 @@ hops away from each other.
 	
    3. Shutdown
    
-  E. Connection Opening
+###  E. Connection Opening
    
-  F. Data Handling
+###  F. Data Handling
 	
-### V. GERTi API
+## V. GERTi API
 (Coming Soon)
 
-### VI. GERTiMNC Functionality
-  A. Differences from GERTi Client
-  	1. The GERTiMNC utilizes more complex data structures than a GERTiClient to allow for storing every node in the network, and keeping track of their heirarchical
+## VI. GERTiMNC Functionality
+###  A. Differences from GERTi Client
+  1. The GERTiMNC utilizes more complex data structures than a GERTiClient to allow for storing every node in the network, and keeping track of their heirarchical
 		relationships. 
 	2. It includes file I/O capability to allow for storing GERTi addresses. 
 	3. It has no API.
 	4. It integrates optional GERTe functionality.
 	
-  B. (Coming Soon)
+###  B. (Coming Soon)
   
 Revision 1.1 Draft 3 created on February 22, 2019
