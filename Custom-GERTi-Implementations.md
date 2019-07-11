@@ -63,7 +63,7 @@ hops away from each other.
    Any GERTi implementation must support connecting over wired, wireless, and linked cards. This will allow for a user to install GERTi without worrying about 
    what network interface they need to use. The official implementation provides this support by checking for and then registering a wired/wireless and/or linked 
    card. If a network card is detected, it checks for wireless connectivity and automatically tries to set an appropriate signal strength. The "transInfo" 
-   function checks the port of an outgoing data request, and then determines the appropriate interface. Linked card traffic can always be distinguished due to the 
+   function checks the port of an outgoing data request, and then determines the appropriate interface. Linked card traffic can be distinguished due to the 
    port always being 0.
    
 ###  C. GERTi Message Flags
@@ -71,7 +71,7 @@ hops away from each other.
    1. Definition
    
 		GERTi Message Flags are modem messages sent by GERTi nodes at various points during their lifetimes that are used to trigger responses in other nodes. GERTi 
-		Message Flags can be checked for by reading the first "data" parameter of any modem_message event, that is the first parameter after the packet 
+		Message Flags can be checked for by reading the first "data" parameter of any modem_message event; this is the first parameter after the packet 
 		identification parameters. An implementation must support the full suite of message flags.
 		
    2. CloseConnection
