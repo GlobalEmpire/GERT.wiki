@@ -63,7 +63,7 @@ hops away from each other.
    Any GERTi implementation must support connecting over wired, wireless, and linked cards. This will allow for a user to install GERTi without worrying about 
    what network interface they need to use. The official implementation provides this support by checking for and then registering a wired/wireless and/or linked 
    card. If a network card is detected, it checks for wireless connectivity and automatically tries to set an appropriate signal strength. The "transInfo" 
-   function checks the port of an outgoing data request, and then determines the appropriate interface. Linked card traffic can be distinguished due to the 
+   function checks the port of an outgoing data request, and then determines the appropriate interface. Linked card traffic can always be distinguished due to the 
    port always being 0.
    
 ###  C. GERTi Message Flags
@@ -71,7 +71,7 @@ hops away from each other.
    1. Definition
    
 		GERTi Message Flags are modem messages sent by GERTi nodes at various points during their lifetimes that are used to trigger responses in other nodes. GERTi 
-		Message Flags can be checked for by reading the first "data" parameter of any modem_message event; this is the first parameter after the packet 
+		Message Flags can be checked for by reading the first "data" parameter of any modem_message event, that is the first parameter after the packet 
 		identification parameters. An implementation must support the full suite of message flags.
 		
    2. CloseConnection
@@ -100,16 +100,20 @@ hops away from each other.
 		
    7. RegisterNode
    
-		This flag is used to indicate that another node is attempting to acquire a GERTi address. This flag should be transmitted to the highest tier neighbor this
+		This flag is used to indicate that another node is attempting to acquire a GERTi address. This flag should be retransmitted to the highest tier neighbor this
 		node posseses, and it should await a "RegisterComplete" flag. Once the "RegisterComplete" flag is received, it should be retransmitted back to where the
 		"RegisterNode" flag came from. This will allow a new node to receive its GERTi address.
 		
-   8. RETURNSTART
+   8. RegisterComplete
    
-		This flag represents the final part of the startup phase for a GERTi node. At this point, a new node contacts all of its neighbors and informs them of its
-		GERTi address and tier. It is at this point that a neighbor should be entered into the neighbor table.
+   	 See section 7
+	 
+   9. RETURNSTART
+   
+		This flag is used during the second and final parts of the startup phase for a GERTi node. When this flag is received, an entry should be made in the neighbor
+		table recording the modem address, GERTi address, tier, and port of the sending modem.
 		
-   9. Receiving Packets
+   10. Receiving Packets
    
 		This is not a flag. However, a simple packet reception function can be set up to receive a modem_message event or equivalent, and then check for a GERTi 
 		Message Flag. A table of flag handlers can be stored and then called based on the flag set in the message. While having this exact setup is not necessary,
@@ -118,12 +122,31 @@ hops away from each other.
 ###  D. Startup and Shutdown
    
    1. Definition
-		GERTi uses a 3 phase startup procedure and 2 phase shutdown shutdown procedure. This allows for graceful adjustment of the network. The startup and 
-		shutdown procedures must be followed in their entirety, as it is important in allowing for proper network flexibility.
+   
+		GERTi uses a 3 phase startup procedure and 2 phase shutdown shutdown procedure. This allows for graceful adjustment of the network. The startup and shutdown 
+		procedures must be followed in their entirety, as it is important in allowing for proper network flexibility.
 		
    2. Startup
 	
+		The first phase is to announce the presence of the node on the network. This is done by transmitting a data packet on port 4378 with "NewNode" as the only 
+		parameter. This should be done on all network interfaces available, and using broadcast for the modem component. After transmitting the message, an event
+		handler should be registered to listen for incoming messages with the first parameter being "RETURNSTART". RETURNSTART messages should be handled appropriately
+		as in section C9.
+		
+		The second phase occurs after a variable amount of time, but the recommended wait time is 2 seconds. At this point, a node should serialize its neighbor table and
+		transmit it to the highest tier (closest to 0) neighbor it posseses, with a "RegisterNode" message. The "RegisterNode" message should have the second parameter be
+		the desired, usually the primary, modem or tunnel address of the node, the third be the node's tier, and the fourth be the serialized neighbor table. At this point,
+		the node should await a "RegisterComplete" message. Once received, the "RegisterComplete" message's second parameter should be check to see if it matches the modem/tunnel
+		address of the node, and if it does, the third parameter should be stored as the GERTi address.
+		
+		The third phase is to send a "RETURNSTART" to all neighbors and announce the node's GERTi address so the neighbors can store the new node in their neighbor tables. After this,
+		the node may optionally prepare a shutdown procedure. If used in an OS environment, this is strongly recommended, while it can be skipped for EEPROMs.
+		
    3. Shutdown
+   
+   	  The node closes all open connections, then broadcasts a "RemoveNeighbor" message with the node's GERTi address being the second parameter. Closing connections is done by
+		transmitting a "CloseConnection" message with the ID, destination, and origination of the connection. After all connections are closed and the node has disconnected
+		from the network, GERTi shutdown is complete.
    
 ###  E. Connection Opening
    
