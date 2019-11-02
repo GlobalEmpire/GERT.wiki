@@ -150,19 +150,77 @@ hops away from each other.
    
 ###  E. Connection Opening
    
+   1. Definition
+   
+        GERTi opens connections in two phases. The first phase involves the origination computer sending a connection open message, which is then relayed to the destination. The
+		second phase consists of the destination computer registering the connection on its end and sending a message back to the origination. Socket implmentation is NOT discussed
+		in this section. This section only covers the process defined by routeOpener and handler.OpenRoute in the official implementation.
+		
+   2. First Phase
+   
+        The first phase starts when the origination node begins setting up a route after being provided with the origination, destination, and connectionID. The official implementation
+		uses the same function used when a node becomes an intermediate, but other implementations can use separate functions. To reduce network traffic, the origination node should check
+		if the destination is a neighbor. If it is, then a direct connection can be established. Otherwise, the node should send the connection request should be sent to the highest tier
+		(closest to 0) node in the neighbor table. The connection request should have the first parameter be "OpenRoute", the second parameter be the destination GERTi address, the third 
+		be nil, the fourth be the origination GERTi address, and the fifth be the connection ID.
+		
+		Intermediate nodes should handle the "OpenRoute" parameter by checking to see if the destination is a neighbor or if the intermediate parameter is specified. If either is true, the
+		request should be forwarded to the appropriate node. If neither condition is true, the intermediate should forward the request to the highest tier (closest to 0) node in the
+		neighbor table.
+		
+		Destination nodes are determined by every node in the path checking to see if the destination variable matches that node's GERTi address. If it is the destination, then it should not
+		forward the connection request and should instead process it. The connection is processed by adding it to the connection and paths tables (see A2 and A3). Once that is done, it means
+		the outgoing connection is initialized and the first phase is complete.
+   
+   3. Second Phase
+        
+		The second phase starts when the destination node sends the "RouteOpen" message. The first parameter of the message should be "RouteOpen", the second should be the destination GERTi
+		address, and the third should be the origination GERTi address.
+		
+		Intermediate nodes should be ready to handle "RouteOpen" messages and verify the destination+origination before forwarding them on. The official implementation uses a temporary event
+		listener that receives the "RouteOpen" message, verifies the destination+origination and then forwards it to the stored next hop.
+		
+		The original computer should receive the "RouteOpen" message, verify the destination, and then configure the connections and paths tables as desired. Once this is complete, the
+		bidirectional connection is set.
+		
+   4. Failure
+   		
+		In the event that a destination can not be found, a "RouteOpen" message should not be returned at any point in time. The client may choose to implement handling this error condition
+		in any way desired. The official implementation simply does not create any connection/path entries and thus allows the program opening a connection to determine the failure.
+		
 ###  F. Data Handling
-	
-## V. GERTi API
-(Coming Soon)
 
+   1. Definition
+   
+   2. If the Destination is not the Node
+   
+   3. If the Destination is the Node
+   
+## V. GERTi API
+   1. getAddress
+   
+   2. getConnections
+   
+   3. getNeighbors
+   
+   4. send
+   
+   5. openSocket
 ## VI. GERTiMNC Functionality
 ###  A. Differences from GERTi Client
-  1. The GERTiMNC utilizes more complex data structures than a GERTiClient to allow for storing every node in the network, and keeping track of their heirarchical
+   1. The GERTiMNC utilizes more complex data structures than a GERTiClient to allow for storing every node in the network, and keeping track of their heirarchical
 		relationships. 
-	2. It includes file I/O capability to allow for storing GERTi addresses. 
-	3. It has no API.
-	4. It integrates optional GERTe functionality.
+   2. It includes file I/O capability to allow for storing GERTi addresses. 
+   3. It has no API.
+   4. It integrates optional GERTe functionality.
 	
-###  B. (Coming Soon)
-  
-Revision 1.1 Draft 3 created on February 22, 2019
+###  B. Specialized MNC Functionality
+   1. Node Table
+   
+   2. Registering Nodes
+   
+   3. Routing Connections
+   
+   4. GERTe Integration
+   
+Revision 1.1 Draft 4 created on November 2, 2019
