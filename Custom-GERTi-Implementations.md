@@ -246,10 +246,22 @@ hops away from each other.
 	
 ###  B. Specialized MNC Functionality
    1. Node Table
-   
+      
+	  The GERTiMNC must maintain a map of every node on the network, and their neighbors. The official implementation does this via a table structured node[address]["children"/"parents"][childaddress]
+	  to keep track of neighbor nodes that are higher and lower tier. Custom implementations can use whatever method desired, but a complete network map must be stored during run time. Storing
+	  the network map past a shutdown is optional and may be undesirable.
+	  
    2. Registering Nodes
-   
+      
+	  The GERTiMNC is responsible for registering nodes. During node registration, the network map should be expanded to include the new node, linking it to existing nodes, and linking existing
+	  nodes to it. Then, the new node should have an address assigned. The address must be transmitted back to the client in a message with the first parameter being "RegisterComplete", the
+	  second being the modem address of the new node, and the third being the GERTi address of the new node.
+	  
    3. Routing Connections
+      
+	  If an OpenRoute message reaches the MNC, it must use the network map to find a connection if possible. If the route involves more than two hops past the MNC, it must make use of the
+	  intermediary parameter supported in the OpenRoute message. If the connection involves a GERTe address, it should either be dropped if GERTe is not integrated, or proceed according to
+	  instructions in section B4.
    
    4. GERTe Integration
    
