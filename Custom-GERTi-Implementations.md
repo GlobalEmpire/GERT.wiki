@@ -190,22 +190,52 @@ hops away from each other.
 		
 ###  F. Data Handling
 
-   1. Definition
+   1. If the Destination is not the Node
    
-   2. If the Destination is not the Node
+      If the data is not intended for the node, look up the next hop in the paths table using the provided destination, origination, and connectionID. Forward the data packet on to the next
+	  node.
+	  
+   2. If the Destination is the Node
    
-   3. If the Destination is the Node
-   
+      Store the data in whatever fashion is so desirable. Buffering data in connections is optional, but recommended. Utilizing the embedded order variable is optional. Utilizing it allows 
+	  for re-ordering of packets and transmission verification.
+	  
 ## V. GERTi API
    1. getAddress
-   
+      
+	  Return the GERTi address of the node.
+	  
    2. getConnections
-   
+      
+	  Return the connection table of the node. The default implementation strips out all stored data, but this is an optional step.
+	  
    3. getNeighbors
    
+      Return the neighbor table of the node.
+	  
    4. send
+      
+	  Directly transmit data without opening a connection. The connectionID must be set to -1 to allow the destination to determine that the send function was used. Routing sends past one
+	  logical hop is not implemented in the official implementation, but is allowed for other implementations.
+	  
+   5. openSocket and the socket object
    
-   5. openSocket
+      openSocket is the primary data transmission function in GERTi. openSocket takes two parameters, destination and connectionID, and then uses them to open a connection. The official
+	  implementation contains a slot for a third parameter, but this is unused and deprecated. openSocket, after being called, attempts to open a connection. The official implmentation
+	  handles some of the connection logic in the openSocket function itself, but this can vary based on the implementation. Calling openSocket must always result in either new entries in
+	  the connection and path tables and a returned table variable if it succeeds, or an error/nil value if it fails.
+	  
+	  The socket object must contain the following fields:
+	  Destination: destination GERTi address
+	  ID: connectionID
+	  write: A link to a function that writes data to the connection. Calling socket:write(data) should write data to the connection. Support for types that cannot be caried over modem
+	  messages directly is optional.
+	  close: A link to a function that closes the socket and the connections tied to it.
+	  
+	  The socket object may contatin the following fields:
+	  read: A link to a function that reads data from the connection. Calling local data = socket:read() should return all data buffered in the socket. If data is not buffered and a blocking
+	  read design is not desired, this may be omitted.
+	  
 ## VI. GERTiMNC Functionality
 ###  A. Differences from GERTi Client
    1. The GERTiMNC utilizes more complex data structures than a GERTiClient to allow for storing every node in the network, and keeping track of their heirarchical
