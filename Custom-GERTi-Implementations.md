@@ -265,4 +265,17 @@ hops away from each other.
    
    4. GERTe Integration
    
-Revision 1.1 Draft 4 created on November 2, 2019
+      The MNC is the point responsible for handling conversion between the GERTe and GERTi protocols. A MNC may require GERTe to function, but this is not recommended. If GERTe integration is
+	  desired, the MNC should be capable of storing its GERTe address and key. The combination of the two are used for connecting to a GEDS and joining the GERTe network. After startup, a MNC
+	  should call GERTe.startup(), which will initiate a connection. The client should then call GERTe.register(GERTeAddress, GERTeKey) to fully join the GERTe network. After this point, the
+	  MNC can call GERTe.parse to check for incoming messages. If GERTe.parse returns an incoming message, it should be processed.
+	  
+	  GERTe messages are formated as tables with 3 indices, target, source, and data. Target is the GERTc (GERTe+i) address of the destination computer, e.g 1879.1:0.5. Source is the same, but
+	  for the origination computer. Data is the data contained in the message.
+	  
+	  GERTe.parse only returns one message at a time, so it should be continually checked to make sure the queue is empty. On shutdown, the MNC should call GERTe.shutdown() to ensure the connection
+	  is closed gracefully.
+	  
+	  Custom GERTeAPIs are supported, but outside the scope of this document. This only describes interaction with the official OC GERTe API.
+	  
+Revision 1.1 created on November 9, 2019
