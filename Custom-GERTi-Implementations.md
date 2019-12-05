@@ -20,8 +20,9 @@ OS implementations of GERTi
 network node management. The backend is not designed to be accessible to programmers utilizing GERTi, and must support the same functionality across GERTi
 implementations.
 
-**Connection**: A GERT connection only exists at the two endpoints of the connection. A connection is defined by its beginning, ending, connection ID, order
-variable, and any stored data.
+**Connection**: A GERT connection exists at the two endpoints of the connection, and on any node in between the two. A connection is defined and indexed by 
+its connectionIndex, which is created by compositing the origination, destination, and ID as Origination.."|"..Destination.."|"..ID. Connections store the
+origination, destination, ID. If this is an endpoint, it can store the data and order fields. If it is a midpoint, it must store the nextHop and port fields.
 
 **Modem**: From this point on, a modem is assumed to include wired cards, wireless cards, and linked cards unless specified otherwise.
 
@@ -29,12 +30,8 @@ variable, and any stored data.
 
 **Official Implementation**: The official implementation is the OpenOS implementation of GERT found in the Global Empire GERT GitHub repository.
 
-**Path**: A GERTi path exists between two connection endpoints and is just a table entry specifying the next node a packet associated with a given pair of computers
-needs to move to. A path is defined by its origination, destination, the modem address of the next computer to send a message to, and the port needed.
-While there may be multiple connections between any given two computers, they will only have one path, as it sits below the connection layer.
-
-**Tier**: The tier of a node is a measure of how many hops it will take to get to a MNC. Tiers lower than 3 can not exist, which means any node is at most seven
-hops away from each other.
+**Tier**: The tier of a node is a measure of how many hops it will take to get to a MNC, which is Tier 0. Tier numbers higher than 900 are not supported, 
+which means any node is at most 1800 hops away from each other.
 
 ## IV. GERTi Client Backend
 ### A. Stored data
@@ -46,15 +43,10 @@ hops away from each other.
    2. The Connection Table
 		  A node must support at least one open connection. If only one connection at a time is supported, a simple data structure can be used, and the node can be
 		  configured to refuse any further connection attempts. If the implementation supports more than one connection, a table structure may be used to store
-		  connections. The official implementation uses a set of subtables indexed by destination, origin, and then connection ID. The data and order variables are
-		  stored as further subtables in a connection.
+		  connections. The official implementation uses a set of subtables indexed by connectionIndex. The data and order variables are stored as further subtables 
+		  in a connection.
     
-   3. The Path Table
-		  The path table is used to store paths. A node must support multiple paths to allow for proper network functionality. The official implementation organizes
-		  paths in a table with indexes of origination and then destination. Each path stores the modem address of the next hop, and the port used to connect to that
-		  modem.
-    
-   4. The Data Table
+   3. The Data Table
 		  It is not required for an implementation to internally store data, but it is strongly recommended, as this will allow for buffering data, re- 
 		  ordering, and good socket support. The official implementation stores the data table inside of a connection table entry, but this is not mandatory.
 		
@@ -165,11 +157,13 @@ hops away from each other.
 		be nil, the fourth be the origination GERTi address, and the fifth be the connection ID.
 		
 		Intermediate nodes should handle the "OpenRoute" parameter by checking to see if the destination is a neighbor or if the intermediate parameter is specified. If either is true, the
-		request should be forwarded to the appropriate node. If neither condition is true, the intermediate should forward the request to the highest tier (closest to 0) node in the
-		neighbor table.
+		request should be forwarded to the appropriate node. If the intermediate parameter is not nil, it is formatted in the manner of hop1|hop2|hop3|... A node should break out hop1 and
+		delete it and the first pipe symbol from the intermediate parameter. Hop1 can be looked up using the neighbor table and the OpenRoute request can be passed on.
+		
+		If neither condition is true, the intermediate should forward the request to the highest tier (closest to 0) node in the neighbor table.
 		
 		Destination nodes are determined by every node in the path checking to see if the destination variable matches that node's GERTi address. If it is the destination, then it should not
-		forward the connection request and should instead process it. The connection is processed by adding it to the connection and paths tables (see A2 and A3). Once that is done, it means
+		forward the connection request and should instead process it. The connection is processed by adding it to the connection table (see A2). Once that is done, it means
 		the outgoing connection is initialized and the first phase is complete.
    
    3. Second Phase
@@ -178,21 +172,22 @@ hops away from each other.
 		address, and the third should be the origination GERTi address.
 		
 		Intermediate nodes should be ready to handle "RouteOpen" messages and verify the destination+origination before forwarding them on. The official implementation uses a temporary event
-		listener that receives the "RouteOpen" message, verifies the destination+origination and then forwards it to the stored next hop.
+		listener that receives the "RouteOpen" message, verifies the destination+origination and then forwards it to the stored next hop. It should also generate the connectionIndex and add
+		an entry to the connection table with the nextHop and port for future routing.
 		
-		The original computer should receive the "RouteOpen" message, verify the destination, and then configure the connections and paths tables as desired. Once this is complete, the
+		The original computer should receive the "RouteOpen" message, verify the destination, and then configure the connections table as desired. Once this is complete, the
 		bidirectional connection is set.
 		
    4. Failure
    		
 		In the event that a destination can not be found, a "RouteOpen" message should not be returned at any point in time. The client may choose to implement handling this error condition
-		in any way desired. The official implementation simply does not create any connection/path entries and thus allows the program opening a connection to determine the failure.
+		in any way desired. The official implementation simply does not create any connection entries and thus allows the program opening a connection to determine the failure.
 		
 ###  F. Data Handling
 
    1. If the Destination is not the Node
    
-      If the data is not intended for the node, look up the next hop in the paths table using the provided destination, origination, and connectionID. Forward the data packet on to the next
+      If the data is not intended for the node, look up the next hop in the connections table using the provided connectionIndex. Forward the data packet on to the next
 	  node.
 	  
    2. If the Destination is the Node
@@ -201,6 +196,8 @@ hops away from each other.
 	  for re-ordering of packets and transmission verification.
 	  
 ## V. GERTi API
+   Not all API functions need to be handled, but these are suggestions for recommended functions to implement.
+   
    1. getAddress
       
 	  Return the GERTi address of the node.
@@ -213,10 +210,18 @@ hops away from each other.
    
       Return the neighbor table of the node.
 	  
+   4. getVersion
+      
+	  Returns 2 strings. One is a string containing a human readable version number like "GERTi v1.2 Hotfix 1". The second is a semantic versioned string like "v1.2.2".
+	  
    4. send
       
 	  Directly transmit data without opening a connection. The connectionID must be set to -1 to allow the destination to determine that the send function was used. Routing sends past one
 	  logical hop is not implemented in the official implementation, but is allowed for other implementations.
+	  
+   5. broadcast
+   
+      Identical to send, except it uses modem.broadcast() instead.
 	  
    5. openSocket and the socket object
    
@@ -247,7 +252,7 @@ hops away from each other.
 ###  B. Specialized MNC Functionality
    1. Node Table
       
-	  The GERTiMNC must maintain a map of every node on the network, and their neighbors. The official implementation does this via a table structured node[address]["children"/"parents"][childaddress]
+	  The GERTiMNC must maintain a map of every node on the network, and their neighbors. The official implementation does this via a table structured node[address]["tierofNeighbor"][neighborAddress]
 	  to keep track of neighbor nodes that are higher and lower tier. Custom implementations can use whatever method desired, but a complete network map must be stored during run time. Storing
 	  the network map past a shutdown is optional and may be undesirable.
 	  
@@ -260,8 +265,9 @@ hops away from each other.
    3. Routing Connections
       
 	  If an OpenRoute message reaches the MNC, it must use the network map to find a connection if possible. If the route involves more than two hops past the MNC, it must make use of the
-	  intermediary parameter supported in the OpenRoute message. If the connection involves a GERTe address, it should either be dropped if GERTe is not integrated, or proceed according to
-	  instructions in section B4.
+	  intermediary parameter supported in the OpenRoute message. If the connection involves a GERTe address, it should either be dropped if GERTe is not integrated, proceed according to
+	  instructions in section B4, or (optional) attempt to determine if the GERTe address is different. If the GERTe address is the same address as the MNC, the GERTe address may be stripped and
+	  the message can be routed internally. However, the origination is expecting packets with the GERTe address, so this must be stored and handled appropriately.
    
    4. GERTe Integration
    
@@ -278,4 +284,4 @@ hops away from each other.
 	  
 	  Custom GERTeAPIs are supported, but outside the scope of this document. This only describes interaction with the official OC GERTe API.
 	  
-Revision 1.1 created on November 9, 2019
+Revision 1.2 created on November 26, 2019

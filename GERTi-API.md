@@ -25,12 +25,12 @@ This returns the GERTi address of the client. It will be in the format of xxxx.y
 
 GERTi.**getConnections**():table
 
-This returns a table of all currently open connections on the computer, whether it is the origination or destination. Connections are subtabled based on destination and origin address, with each entry being a comma delineated list of connection ID's open between the two computers. An example would be:
+This returns a table of all currently open connections on the computer, whether it is the origination or destination. Connections are subtabled based on a Connection Index, which is formed in the manner of Origination.."|"..Destination.."|"..ConnectionID. There are sub indexes of origin, destination, ID. If the connection's destination is the computer calling getConnection, the order sub index is available, and it can be used to determine how many packets have been received. If the connection's destination is not the computer calling getConnections, nextHop and port sub indexes are available. They describe the modem address and modem port of the next node in the connection path. An example would be:
 
     local myTable = GERTi.getConnections()
-    local connectionList1 = myTable[0.1][0.2]
+    local connectionDestination = myTable["0.1|0.2|1"]["order"]
 
-This will get a list of all open connections originating from the     computer with an address of 0.2, and with a destination of the computer with an address of 0.1.
+This will get the number of packets received originating from the computer with an address of 0.1, with a destination of the computer with an address of 0.2, and with a connectionID of 1.
 
 
 GERTi.**getNeighbors**(): table
@@ -41,6 +41,13 @@ This returns a table of neighboring GERTi Clients that can be directly contacted
     local node1 = myTable[0.1]
     print("Node modem address is "..node1["add"]..", the port is "..node1["port"]..", and the tier is "..node1["tier"])
 
+GERTi.**getVersion**(): string and formatted string
+
+This returns a string with the version number, and a string with the version number listed according to semantic versioning (Major.Minor.Patch).
+`    local versionString, versionNumber = GERTi.getVersion()
+     print("Version String is "..versionString)`
+	 
+The above example will accept both the string and semantic string from the function. The first string may be formatted like "GERTi v1.2 Release" or "GERTi v1.2 Hotfix 1", but the second string will always return with a version formatted in accordance with semantic versioning.
 
 GERTi.**send**(): does not return
 
@@ -53,18 +60,26 @@ This function allows you to send messages directly to a neighboring computer. Th
 
 The above example will send a message to the neighboring computer of 0.1, with the connectionID -1, and with the message "Hello." A computer on the receiving end merely needs to listen to GERTData events to see the message. For information on using the event system, please see the "Using Events" section of this page.
 
+GERTi.**broadcast**(): does not return
+
+This function emulates modem.broadcast() but with GERTi packets. Calling this function will send a GERTData packet to all neighboring computers over a modem connection.
+
+`    GERTi.broadcast("Hello")`
+
+The above example will broadcast "Hello" to every computer with a modem connection to the sender. The connection ID on the receiving computer will be -1.
 
 GERTi.**openSocket**(): socket object
 
-This is the main function used with GERTi to open a socket to another computer to read and write data. Further details on how to manage a socket afterwards is covered in the Managing Sockets section of this page. openSocket takes 3 arguments. 
+This is the main function used with GERTi to open a socket to another computer to read and write data. Further details on how to manage a socket afterwards is covered in the Managing Sockets section of this page. openSocket takes 2 arguments. 
 1. The GERT address of the destination. This may either be a GERTc address (e.g. 1865.1731:0.1) if you want to talk across GERTe, or a GERTi address (e.g. 1.105) for talking on the same GERTi network.
-2. DoEvent. If the ConnectionID will be specified, a value must always be passed in, but DoEvent will always be set to true in GERT v1.1. The parameter is kept for backwards compatibility with legacy programs.
-3. ConnectionID. Optional. If a specific ID is required, like when a computer needs to open a socket to another computer that has opened a socket first, it may be an integer. If a specific ID is not required, a value need not be passed in. ConnectionIDs are like ports, see Terms for explanation.
+2. ConnectionID. Optional. If a specific ID is required, like when a computer needs to open a socket to another computer that has opened a socket first, it may be an integer. If a specific ID is not required, a value need not be passed in. ConnectionIDs are like ports, see Terms for explanation.
+
+Note, older programs include a third parameter in between the two listed here. This is still supported, but it is deprecated and will be removed in a future release
 
 Example:
 
-    local socket1 = GERTi.openSocket(0.2, true, 5)
-    local socket2 = GERTi.openSocket("1095.1095:1096.1096", true, 1500)
+    local socket1 = GERTi.openSocket(0.2, 5)
+    local socket2 = GERTi.openSocket("1095.1095:1096.1096", 1500)
 
 The first line will open a socket over the local GERTi network to the computer with an address of 0.2, and on Connection ID 5. The second line will open a socket over the GERTe internetwork to GERTe endpoint 1095.1095, and the GERTi Node on that endpoint with the address of 1096.1096. The Connection ID in that connection is 1500
 
