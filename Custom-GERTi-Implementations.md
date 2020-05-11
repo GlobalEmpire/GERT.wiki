@@ -1,5 +1,5 @@
 ## I. Introduction
-GERTi, is a networking protocol for OpenComputers that provides networking services across wired cards, wireless cards, and linked cards. 
+GERTi is a networking protocol for OpenComputers that provides networking services across wired cards, wireless cards, and linked cards. 
 While the complete GERT protocol allows for communication across the Internet, GERTi is only for communication within a Minecraft Server/World. 
 This document explains the working of the backend and API offered on OpenOS, to help Operating System developers provide their own version of GERTi. 
 A certain level of backend implementation is mandatory, but offering an identical API to the official OpenOS version is only recommended. This means that support 
@@ -77,8 +77,9 @@ which means any node is at most 1800 hops away from each other.
 		
    4. NewNode
    
-		This flag is used to indicate a new node joining the network, but before it has received a GERTi address. A node must respond by transmitting its GERTi
-		address and tier. Storing the neighbor at this time is not recommended as the new node does not have a GERTi address or tier yet.
+		This flag is used to indicate a new node joining the network. If a client receives the flag with no parameters after the flag code, it should respond with
+		its tier and GERTi address. If a client receives the flag with an address and tier parameter after the flag code, it should instead store that information
+		as a new neighbor.
 		
    5. OpenRoute
    
@@ -100,12 +101,8 @@ which means any node is at most 1800 hops away from each other.
    
    	 See section 7
 	 
-   9. RETURNSTART
-   
-		This flag is used during the second and final parts of the startup phase for a GERTi node. When this flag is received, an entry should be made in the neighbor
-		table recording the modem address, GERTi address, tier, and port of the sending modem.
 		
-   10. Receiving Packets
+   9. Receiving Packets
    
 		This is not a flag. However, a simple packet reception function can be set up to receive a modem_message event or equivalent, and then check for a GERTi 
 		Message Flag. A table of flag handlers can be stored and then called based on the flag set in the message. While having this exact setup is not necessary,

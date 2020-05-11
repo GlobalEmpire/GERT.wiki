@@ -18,4 +18,4 @@ GERTe: Ongoing
 
 [GERTi API](https://github.com/GlobalEmpire/GERT/wiki/GERTi-API): Current as of v1.3
 
-[GERTi Backend](https://github.com/GlobalEmpire/GERT/wiki/Custom-GERTi-Implementations): Current as of v1.2
+[GERTi Backend](https://github.com/GlobalEmpire/GERT/wiki/Custom-GERTi-Implementations): Current as of v1.3
