@@ -281,4 +281,4 @@ which means any node is at most 1800 hops away from each other.
 	  
 	  Custom GERTeAPIs are supported, but outside the scope of this document. This only describes interaction with the official OC GERTe API.
 	  
-Revision 1.2 created on November 26, 2019
+Revision 1.3 created on May 11, 2020
