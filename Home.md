@@ -2,6 +2,9 @@
 Welcome to the Globally Engineered Routing Technology (GERT) wiki! This wiki documents the protocol and physical network setup.
 
 GERTi Features:
+1) IPv4-like addressing
+2) TCP-like sockets
+3) Supports relaying across computers to allow for more flexible networking
 
 GERTe Features:
 
@@ -13,6 +16,6 @@ For information on the GERTe protocol, please see the [GERTe](https://github.com
 Documentation Status:
 GERTe: Ongoing
 
-[GERTi API](https://github.com/GlobalEmpire/GERT/wiki/GERTi-API): Current as of v1.1
+[GERTi API](https://github.com/GlobalEmpire/GERT/wiki/GERTi-API): Current as of v1.3
 
-[GERTi Backend](https://github.com/GlobalEmpire/GERT/wiki/Custom-GERTi-Implementations): Ongoing. Written documentation is current as of v1.1
+[GERTi Backend](https://github.com/GlobalEmpire/GERT/wiki/Custom-GERTi-Implementations): Current as of v1.2

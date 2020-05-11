@@ -3,11 +3,11 @@ This is a section on how to set up a GERT network on your Minecraft server. A vi
 # _How to Set up a GERT Network on Your Server_
 
 ### Setting up a GERTi network
-https://youtu.be/bzsVDTHtzGY This video explains how to set up a GERT network. We recommend watching it if you are unclear on any details.
+https://youtu.be/9c03PHittV0 This video explains how to set up a GERT network. We recommend watching it if you are unclear on any details.
 
-For GERTi to function properly, you must have at least 3 computers with wired/wireless/linked network cards. One computer will be the Master Network Controller (MNC) and must have GERTiMNC.lua in a folder where it may be executed (e.g. /usr/bin). For optimal performance and stability, we recommend that GERTiMNC.lua be run on startup, which may be accomplished by an autorun.lua script.
+For GERTi to function properly, you must have at least 3 computers with wired/wireless/linked network cards. One computer will be the Master Network Controller (MNC) and must have GERTiMNC.lua in the /etc/rc.d folder. For optimal performance and stability, we recommend that GERTiMNC.lua be run on startup, which may be accomplished by entering 'rc GERTiMNC enable' into the OpenOS shell. If you do not want to autorun on startup, please type 'rc GERTiMNC start' into the OpenOS shell every time you restart the MNC.
 
-For all other computers you desire to connect to GERT, they must have GERTiClient.lua in their /lib folders. Computers that will be directly running programs using GERT need not perform any additional steps. To expand the network and ensure that all clients can be reached, we recommend that all computers be fitted with GERTiClient.lua, and use an autorun.lua script that calls `local GERTi = require("GERTiClient")`. This will ensure that as many computers as possible are connected to the GERT network.
+For all other computers you desire to connect to GERT, they must have GERTiClient.lua in their /lib or /usr/lib folders. Computers that will be directly running programs using GERT need not perform any additional steps. To expand the network and ensure that all clients can be reached, we recommend that all computers be fitted with GERTiClient.lua, and use an autorun.lua script that calls `local GERTi = require("GERTiClient")`. This will ensure that as many computers as possible are connected to the GERT network.
 
 If you just want to link computers between your server, you are now done! If you want to connect your server to GERTe and enable communications outside of Minecraft, you must follow the steps below.
 
