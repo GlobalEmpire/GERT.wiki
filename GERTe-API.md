@@ -10,47 +10,32 @@ The API will always maintain backwards compatibility between major versions (I.E
 The API may add new methods between major and minor versions.
 The API may change background behavior between major, minor, and patch versions.
 
+The API ought to keep the major and minor versions in step with the protocol version.
+
 ## Requirements
 The API is designed for the OpenComputers mod for Minecraft. Without this, emulation will be required.
 
 This API depends on the OS, Component, Filesystem, and Internet libraries (specifically OpenOS versions.)
 
-This API also depends on TCP functionality in the Internet library as well as the associated hardware. The card must be capable of reaching the general internet.
+This API also depends on TCP functionality in the Internet library as well as the associated hardware. The card must be capable of reaching the general internet or a local peer with general internet access.
 
-The API depends on the `peers.geds` file within the same directory. This file should be distributed with the API and may change. It is highly ill-advised to change this file manually for security and stability reasons.
+The API also depends on access to a Tier 3 Data Card.
 
-## Returns
-All methods either return `true` or `false` and an error if relevant, or in some cases, no return at all. When receiving data, the API may return nothing, or a table representing a packet.
+The API depends on the `resolution.geds` file within the current working directory. This file is managed by the GEDS team and editing is highly ill-advised.
 
-## Startup
-Initializing the API is incredibly simple. The API should be initialized for every program when it decides to use it (although it is potentially already initialized, the API will ensure it's safe to initialize.)
+## Connecting to a Peer
 
-Startup is performed by calling `api.startup()`
+To connect, first create an address from `GERTe.Address`. Then create an identity using `GERTe.Identity` using the previous address and an `ec-private` key.  
+*Note: The address must be associated with the private key passed into the identity or the peer will reject the connection.*
 
-## Registration
-All gateways must register themselves with a valid GERTe address and key before sending data. The API does not track if it is registered nor what address it has registered, it instead relies on the relay it is connected to.
+Once the identity is ready, create the connection with `GERTe.Connection` passing in the IP of the peer, the port to connect to, and the identity.
 
-To register with an address call `api.register(addr, key)` where `addr` is a GERTe address and the associated 20 byte `key`
+## Data Transmission
 
-Possible errors include `BAD_KEY`, `ADDRESS_TAKEN` and `ALREADY_REGISTERED`. `BAD_KEY` means that the relay rejected the address key combination. `ALREADY_REGISTERED` means that the gateway is already registered with an address. `ADDRESS_TAKEN` means that the requested address is already registered by a different gateway.
+Data must be wrapped in a `GERTe.Packet` class to be sent. This class takes two `GERTe.Address` classes, the source and the destination. The destination must be a complete address, with internal or external. If the source has an external address, it will be overridden with the identity. The final argument is the data as a string.
 
-## Transmission
-The official API only allows transmissions from GERTi to GERTi via GERTe. This means that a GERTi address must be provided for each endpoint in a message.
+Once the packet is ready, send it on the connection's `write` method.
 
-To send data call `api.transmitTo(addr, from, data)` where `addr` is a GERTc address to send the data to, `from` is a GERTi address that the data is from, and `data` is the arbitrary data to send.
+## Data Reception
 
-Possible errors include `NOT_REGISTERED` and `NO_ROUTE`. `NOT_REGISTERED` means the gateway has yet to register an address, see the previous section. `NO_ROUTE` means the relay failed to find a path to the requested target gateway (GERTe.) GERTe provides no mechanism to ensure the path to GERTi target was available.
-
-## Reception
-The official API only checks the connection for data when requested. This includes connection closures from the relay.
-
-To receive data call `api.parse()`.
-
-If the connection is closed, the API will call the error function instead of returning anything.
-
-If data is not present, the method returns nothing. Otherwise it returns a table representing a packet. This table includes the `target` GERTi address, the `source` GERTc address, and the variable length arbitrary data.
-
-## Shutdown
-The official API prefers using a safe shutdown procedure, although the GEDS servers should be more than stable enough to survive any number of unclean shutdowns. Unlike the initialization method, the shutdown method does NOT ensure it is safe if the API environment is shared among programs (although it will avoid crashing.)
-
-To shutdown the connection and cleanup most resources call `api.shutdown()`
+Data can be received using the `read` method. The `read` takes in either an integer timeout in seconds or nil for infinite. The method will return either with a `GERTe.Packet` received or nil if timed out or errored.
