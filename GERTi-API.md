@@ -1,4 +1,10 @@
-GERTi (Globally Engineered Routing Technology internal) handles passing messages between computers in a network, and for integration into other networks. GERTi networks connect to other GERTi networks and other GERTe services through a GERTe Gateway which bridges a GERTi network to the GERTe network. This page documents the GERTi API. An example program can be found at https://github.com/GlobalEmpire/GERT/blob/master/GERTi/GERTiTestApplication.lua . Documentation on how to phsyically set up a GERTi network can be found at https://github.com/GlobalEmpire/GERT/wiki/Setting-up-a-GERT-Network . Documentation on the GERTi backend can be found at https://github.com/GlobalEmpire/GERT/wiki/Custom-GERTi-Implementations . Documentation as to how the MNCAPI differs from the standard API can be found at https://github.com/GlobalEmpire/GERT/wiki/MNCAPI
+GERTi (Globally Engineered Routing Technology internal) handles passing messages between computers in a network, and for integration into other networks. GERTi networks connect to other GERTi networks and other GERTe services through a GERTe Gateway which bridges a GERTi network to the GERTe network. This page documents the GERTi API. An example program can be found at https://github.com/GlobalEmpire/GERT/blob/master/GERTi/GERTiTestApplication.lua . 
+
+Documentation on how to phsyically set up a GERTi network can be found at https://github.com/GlobalEmpire/GERT/wiki/Setting-up-a-GERT-Network . 
+
+Documentation on the GERTi backend can be found at https://github.com/GlobalEmpire/GERT/wiki/Custom-GERTi-Implementations . 
+
+Documentation as to how the MNCAPI differs from the standard API can be found at https://github.com/GlobalEmpire/GERT/wiki/MNCAPI
 
 # Terms:
 **GERTc address**: Globally Engineered Routing Technology complete: This is the designation for a GERTi network connected to the GERTe internetwork through the GERTiMNC. A GERTc address is a universally unique address specifying a particular GERTi computer on a GERTe endpoint. 0000.1999:0123.0456 would mean GERTi client 0123.0456 on the GERTe endpoint 0000.1999
@@ -182,7 +188,9 @@ This function is to read data from the socket. If no data packets are available 
 order, the buffer will be re-ordered accordingly. If maximum reliability is desired, a slight delay before destructively reading the buffer to allow for all messages to be received and ordered is recommended.
 
 Flags:
+
 -k: This flag tells the socket to avoid clearing the buffer after the data is returned. Therefore, multiple read operations can be performed to retrieve the same data from the buffer
+
 -f: This flag "flattens" the table. Normally packets with more than one element (i.e. from socket:write operations where more than one parameter was passed) have a subtable with each element in numerical order. This would require it to be accessed like with socket:read()[1][2] to get the second element of the first data packet. -f flattens the table and expands multi-element packets to instead take up multiple indices in the main data table. For example, the previous table could also be accessed by calling socket:read("-f")[2]
 
 ```
