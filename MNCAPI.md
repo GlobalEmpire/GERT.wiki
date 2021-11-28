@@ -1,0 +1,1 @@
+This page details differences between the MNCAPI and the standard GERTiClient API. If a function or feature is not mentioned here, it should be assumed to be the same as on the standard GERTiClient. Unlike GERTiClient, the MNCAPI is intended to go on the MNC and ONLY on the MNC. It should not be installed elsewhere on the network, or it will not function properly.
