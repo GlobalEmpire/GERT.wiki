@@ -5,7 +5,9 @@ This is a section on how to set up a GERT network on your Minecraft server. A vi
 ### Setting up a GERTi network
 https://youtu.be/9c03PHittV0 This video explains how to set up a GERTi network. I recommend watching it if you are unclear on any details.
 
-For GERTi to function properly, you must have at least 2 computers with wired/wireless/linked network cards. One computer will be the Master Network Controller (MNC) and must have GERTiMNC.lua in the /etc/rc.d folder. For optimal performance and stability, we recommend that GERTiMNC.lua be run on startup, which may be accomplished by entering 'rc GERTiMNC enable' into the OpenOS shell. If you do not want to autorun on startup, please type 'rc GERTiMNC start' into the OpenOS shell every time you restart the MNC.
+In order for GERTi to function properly, it should be running on a computer with the CPU architecture set to Lua 5.3. If you run into issues during setup or use, please begin by checking the CPU arch of the involved computers.
+
+For GERTi to function properly, you must have at least 2 computers with wired/wireless/linked network cards. One computer will be the Master Network Controller (MNC) and must have GERTiMNC.lua in the /etc/rc.d folder. For optimal performance and stability, I recommend that GERTiMNC.lua be run on startup, which may be accomplished by entering 'rc GERTiMNC enable' into the OpenOS shell. If you do not want to autorun on startup, please type 'rc GERTiMNC start' into the OpenOS shell every time you restart the MNC.
 
 For all other computers you desire to connect to GERT, they must have GERTiClient.lua in their /lib or /usr/lib folders. Computers that will be directly running programs using GERT need not perform any additional steps. To expand the network and ensure that all clients can be reached, we recommend that all computers be fitted with GERTiClient.lua, and use an autorun.lua script that calls `local GERTi = require("GERTiClient")`. This will ensure that as many computers as possible are connected to the GERT network.
 
