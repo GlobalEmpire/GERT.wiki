@@ -3,7 +3,7 @@ This is a section on how to set up a GERT network on your Minecraft server. A vi
 # _How to Set up a GERT Network on Your Server_
 
 ### Setting up a GERTi network
-https://youtu.be/9c03PHittV0 This video explains how to set up a GERTi network. I recommend watching it if you are unclear on any details.
+https://youtu.be/U5-weAgZ-co This video explains how to set up a GERTi network. I recommend watching it if you are unclear on any details.
 
 In order for GERTi to function properly, it should be running on a computer with the CPU architecture set to Lua 5.3. If you run into issues during setup or use, please begin by checking the CPU arch of the involved computers.
 
