@@ -11,7 +11,7 @@ For all other computers you desire to connect to GERT, they must have GERTiClien
 
 If you wish to have the recommended minimum 3 computer setup (1 MNC and 2 or more clients), simply follow the instructions above. If you want to set up a network with just two computers or use network services, then you must install MNCAPI on the MNC. After this, the MNC can be used as a client (not recommended for larger deployments), or network services can be installed on the MNC. MNCAPI must be installed as either /lib/GERTiClient.lua or /usr/lib/GERTiClient.lua in order to function properly. If it's not named correctly and installed in the appropriate place, the MNC will not be able to recognize it and it will not correctly enable client and network services on the MNC.
 
-If you wish to enable DNS, simply download the DNS file to /etc/rc.d/DNS.lua and either run `rc DNS enable` or run `rc DNS start` after starting the MNC after each restart.
+If you wish to enable DNS, simply download the DNS file to /etc/rc.d/DNS.lua and either run `rc DNS enable` once, or run `rc DNS start` after starting the MNC after each restart.
 
 If you just want to link computers between your server, you are now done! If you want to connect your server to GERTe and enable communications outside of Minecraft, you must follow the steps below.
 
