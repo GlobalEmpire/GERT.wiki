@@ -28,8 +28,8 @@ Now your network is fully set up, and you may enjoy using all the programs that 
 
 [GERTiMNC.lua](https://raw.githubusercontent.com/GlobalEmpire/GERT/master/GERTi/GERTiMNC.lua)
 
-[MNCAPI](https://github.com/GlobalEmpire/GERT/blob/master/GERTi/Modules/MNCAPI.lua)
+[MNCAPI](https://raw.githubusercontent.com/GlobalEmpire/GERT/master/GERTi/MNCInstaller.lua)
 
-[DNS](https://github.com/GlobalEmpire/GERT/blob/master/GERTi/Modules/DNS.lua)
+[DNS](https://raw.githubusercontent.com/GlobalEmpire/GERT/master/GERTi/Modules/DNS.lua)
 
 [GERTeAPI.lua](https://raw.githubusercontent.com/GlobalEmpire/GERT/master/GERTe/GERTeAPI.lua)
