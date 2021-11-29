@@ -13,6 +13,8 @@ up OC Computers to support GERT, please see [Setting Up GERT](https://github.com
 
 For information on the GERTe protocol, please see the [GERTe](https://github.com/GlobalEmpire/GERT/wiki/External-(GERTe)) page.
 
+Discord Link: https://discord.gg/f7VYMfJ
+
 Documentation Status:
 GERTe: Ongoing
 
